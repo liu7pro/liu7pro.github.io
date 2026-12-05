@@ -201,6 +201,153 @@ html[data-theme="light"] body.home .hero-badges span {
   background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.3) 70%, rgba(186, 212, 255, 0.16));
 }
 
+/* Full-screen glass atmosphere for the 404 page. */
+body.glass-error-page {
+  --error-glow: rgba(66, 135, 245, .25);
+  --error-glow-alt: rgba(166, 132, 255, .19);
+  --error-accent: var(--blue, #4aa8ff);
+  --error-accent-2: var(--cyan, #9b8cff);
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(48% 44% at 17% 18%, var(--error-glow), transparent 72%),
+    radial-gradient(42% 40% at 85% 82%, var(--error-glow-alt), transparent 74%),
+    radial-gradient(70% 58% at 50% 48%, rgba(255,255,255,.045), transparent 74%),
+    #0a0b0f;
+}
+body.glass-error-page::before,
+body.glass-error-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+body.glass-error-page::before {
+  z-index: 0;
+  inset: -18%;
+  background:
+    radial-gradient(ellipse at 28% 34%, var(--error-glow), transparent 42%),
+    radial-gradient(ellipse at 74% 68%, var(--error-glow-alt), transparent 44%);
+  filter: blur(58px);
+  opacity: .9;
+  animation: glass-error-drift 22s ease-in-out infinite alternate;
+}
+body.glass-error-page::after {
+  z-index: 1;
+  background-image:
+    linear-gradient(118deg, transparent 18%, rgba(255,255,255,.13) 48%, transparent 72%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 220% 100%, 72px 72px, 72px 72px;
+  mask-image: radial-gradient(ellipse at center, #000 8%, rgba(0,0,0,.7) 58%, transparent 100%);
+  opacity: .55;
+  animation: glass-error-sheen 18s ease-in-out infinite alternate;
+}
+html[data-theme="light"] body.glass-error-page::after {
+  background-image:
+    linear-gradient(118deg, transparent 18%, rgba(255,255,255,.78) 48%, transparent 72%),
+    linear-gradient(rgba(66,135,245,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122,103,205,.055) 1px, transparent 1px);
+  opacity: .68;
+}
+body.glass-error-page .not-found { position: relative; z-index: 2; }
+body.glass-error-page:not(.home) .not-found > div {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.30);
+  border-radius: 28px;
+  background-color: rgba(20,25,36,.42);
+  background-image: linear-gradient(145deg, rgba(255,255,255,.20), rgba(255,255,255,.045) 48%, rgba(66,135,245,.12) 76%, rgba(255,255,255,.09));
+  border-color: rgba(255,255,255,.30);
+  -webkit-backdrop-filter: blur(34px) saturate(180%);
+  backdrop-filter: blur(34px) saturate(180%);
+  box-shadow: 0 34px 100px -42px rgba(0,0,0,.68), inset 0 1px 0 rgba(255,255,255,.42);
+}
+body.glass-error-page .not-found > div::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(112deg, transparent 14%, rgba(255,255,255,.12) 46%, transparent 70%);
+  background-size: 220% 100%;
+  pointer-events: none;
+  animation: glass-error-panel-sheen 14s ease-in-out infinite;
+}
+body.glass-error-page .not-found > div > * { position: relative; z-index: 1; }
+body.glass-error-page:not(.home) .not-found > div:hover {
+  border-color: rgba(255,255,255,.46);
+  box-shadow: 0 38px 112px -40px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.52);
+}
+body.glass-error-page:not(.home) .not-found .btn-primary {
+  border: 1px solid rgba(255,255,255,.34);
+  background-image: radial-gradient(180px circle at 22% 0%, rgba(255,255,255,.44), transparent 72%), linear-gradient(135deg, var(--error-accent), var(--error-accent-2));
+  box-shadow: 0 12px 34px var(--error-glow), inset 0 1px 0 rgba(255,255,255,.28);
+  transition: transform .25s ease, filter .25s ease, box-shadow .25s ease;
+}
+body.glass-error-page:not(.home) .not-found .btn-primary:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.12) brightness(1.04);
+  box-shadow: 0 18px 40px var(--error-glow), inset 0 1px 0 rgba(255,255,255,.42);
+}
+body.glass-error-page .not-found .btn-ghost {
+  background-color: rgba(255,255,255,.075);
+  border-color: rgba(255,255,255,.26);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24);
+}
+html[data-theme="light"] body.glass-error-page {
+  --error-glow: rgba(66,135,245,.18);
+  --error-glow-alt: rgba(166,132,255,.14);
+  background:
+    radial-gradient(48% 44% at 17% 18%, var(--error-glow), transparent 72%),
+    radial-gradient(42% 40% at 85% 82%, var(--error-glow-alt), transparent 74%),
+    radial-gradient(70% 58% at 50% 48%, rgba(255,255,255,.76), transparent 74%),
+    #f7f8fa;
+}
+html[data-theme="light"] body.glass-error-page:not(.home) .not-found > div {
+  background-color: rgba(240,247,255,.54);
+  background-image: linear-gradient(145deg, rgba(255,255,255,.94), rgba(255,255,255,.40) 48%, rgba(159,202,255,.38) 76%, rgba(255,255,255,.76));
+  border-color: rgba(255,255,255,.9);
+  box-shadow: 0 34px 96px -42px rgba(57,88,150,.30), inset 0 1px 0 rgba(255,255,255,.98);
+}
+html[data-theme="light"] body.glass-error-page:not(.home) .not-found .btn-primary {
+  background-color: var(--error-accent);
+  background-image: radial-gradient(180px circle at 22% 0%, rgba(255,255,255,.50), transparent 72%), linear-gradient(135deg, var(--error-accent), var(--error-accent-2));
+  border-color: rgba(255,255,255,.76);
+  box-shadow: 0 12px 34px var(--error-glow), inset 0 1px 0 rgba(255,255,255,.50);
+}
+html[data-theme="light"] body.glass-error-page:not(.home) .not-found .btn-primary:hover {
+  box-shadow: 0 18px 40px var(--error-glow), inset 0 1px 0 rgba(255,255,255,.62);
+}
+html[data-theme="light"] body.glass-error-page:not(.home) .not-found .btn-ghost {
+  background-color: rgba(255,255,255,.42);
+  border-color: rgba(255,255,255,.72);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.94);
+}
+@keyframes glass-error-drift {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(.98); }
+  to { transform: translate3d(1.5%, 1%, 0) scale(1.04); }
+}
+@keyframes glass-error-sheen {
+  from { background-position: 110% 0, 0 0, 0 0; }
+  to { background-position: -20% 0, 0 0, 0 0; }
+}
+@keyframes glass-error-panel-sheen {
+  from { background-position: 120% 0; }
+  to { background-position: -20% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.glass-error-page::before,
+  body.glass-error-page::after,
+  body.glass-error-page .not-found > div::before { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body:not(.home) :is(.docs-card, .dl-card, .docs-nav, .legal-section, .legal-fold, .thanks-item) {
     transition: none;
