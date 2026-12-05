@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found — Dome AI</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/DomeAI/assets/img/app.ico" sizes="any">
+  <style>
+    html { background: #0a0b0f; color-scheme: dark; }
+    html[data-theme="light"] { background: #f7f8fa; color-scheme: light; }
+    .page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0a0b0f;
+      pointer-events: none;
+      animation: curtain-out 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+    html[data-theme="light"] .page-curtain { background: #f7f8fa; }
+    @keyframes curtain-out { to { opacity: 0; visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) { .page-curtain { display: none; } }
+  </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("domeos-theme-v2");
+        if (t !== "light" && t !== "dark") {
+          t =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/DomeAI/assets/css/style.css">
+  <link rel="stylesheet" href="/DomeAI/assets/css/pages.css">
+  <link rel="stylesheet" href="/DomeAI/assets/css/nav.css?v=2">
+  <link rel="stylesheet" href="/DomeAI/assets/css/glass-finish.css?v=5">
+<script src="../assets/js/language-switch.js?v=1" data-site-root="/DomeAI/"></script>
+</head>
+<body class="glass-error-page">
+  <div class="page-curtain" aria-hidden="true"></div>
+  <div class="bg-scene" aria-hidden="true">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+    <span class="grain"></span>
+  </div>
+  <main class="not-found">
+    <div>
+      <div class="code">404</div>
+      <h1>Page not found</h1>
+      <p>This link may have expired, or the address may be incorrect.</p>
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px">
+        <a class="btn btn-primary" href="/DomeAI/en/">Go to Dome AI</a>
+        <a class="btn btn-ghost" href="/DomeAI/">中文版</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
