@@ -3,25 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page not found — Dome AI</title>
+  <title>页面不存在 — DomeOS</title>
+  <meta name="description" content="找不到该页面。返回 Dome AI 官网继续浏览下载、使用指南与协议说明。">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070b13">
   <meta name="color-scheme" content="dark light">
-  <link rel="icon" href="/assets/img/app.ico" sizes="any">
-  <style>
-    html { background: #0a0b0f; color-scheme: dark; }
-    html[data-theme="light"] { background: #f7f8fa; color-scheme: light; }
-    .page-curtain {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #0a0b0f;
-      pointer-events: none;
-      animation: curtain-out 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
-    }
-    html[data-theme="light"] .page-curtain { background: #f7f8fa; }
-    @keyframes curtain-out { to { opacity: 0; visibility: hidden; } }
-    @media (prefers-reduced-motion: reduce) { .page-curtain { display: none; } }
-  </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="页面不存在 — DomeOS">
+  <meta property="og:description" content="找不到该页面，返回 Dome AI 首页继续浏览。">
+  <meta property="og:image" content="https://liu7pro.github.io/DomeAI/assets/img/logo.png">
+  <link rel="icon" href="/DomeAI/assets/img/app.ico" sizes="any">
+  <style>html{background:#070b13}html[data-theme="light"]{background:#f4f7fd}</style>
   <script>
     (function () {
       try {
@@ -37,31 +29,32 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="/assets/css/pages.css">
-  <link rel="stylesheet" href="/assets/css/nav.css">
-  <link rel="stylesheet" href="/assets/css/glass-finish.css?v=4">
+  <link rel="stylesheet" href="/DomeAI/assets/css/site.css?v=1">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
   <div class="page-curtain" aria-hidden="true"></div>
-  <div class="bg-scene" aria-hidden="true">
-    <span class="orb o1"></span>
-    <span class="orb o2"></span>
-    <span class="orb o3"></span>
-    <span class="orb o4"></span>
-    <span class="grain"></span>
-  </div>
-  <main class="not-found">
-    <div>
+  <div class="bg-scene" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <main id="main" class="not-found">
+    <div class="not-found-card">
       <div class="code">404</div>
       <h1>页面不存在 / Page not found</h1>
       <p>链接可能已失效，或地址写错。<br>The link may be broken, or the address is wrong.</p>
-      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px">
+      <div class="not-found-actions">
         <a class="btn btn-primary" href="/DomeAI/">返回首页</a>
-        <a class="btn btn-ghost" href="/en/">English home</a>
+        <a class="btn btn-ghost" href="/DomeAI/en/">English home</a>
       </div>
+      <nav class="link-grid" aria-label="常用链接">
+        <a href="/DomeAI/download.html">下载</a>
+        <a href="/DomeAI/guide.html">使用指南</a>
+        <a href="/DomeAI/about.html">关于 Dome AI</a>
+        <a href="/DomeAI/legal.html">用户协议与隐私</a>
+      </nav>
     </div>
   </main>
-  <script src="/assets/js/glass.js"></script>
+
+  <script src="/DomeAI/assets/js/glass.js"></script>
 </body>
 </html>

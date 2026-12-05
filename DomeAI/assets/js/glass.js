@@ -11,6 +11,7 @@
 
     nav.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("pointerenter", function () {
+        if (window.matchMedia("(max-width: 820px)").matches) return;
         nav.style.setProperty("--pill-x", a.offsetLeft + "px");
         nav.style.setProperty("--pill-w", a.offsetWidth + "px");
         nav.classList.add("pill-on");
@@ -23,7 +24,7 @@
   });
 
   // 顶栏：跟随指针的轻微 3D 倾斜
-  var capsule = document.querySelector(".nav.glass");
+  var capsule = document.querySelector(".nav-inner.glass");
   if (
     capsule &&
     !reduceMotion &&
@@ -85,7 +86,7 @@
 
   // Pointer light moves across the existing glass surfaces without changing layout.
   document.querySelectorAll(
-    ".glass, .page-hero, .docs-card:not(.legal-body), .dl-card, .about-card, .docs-nav, .note, .legal-section, .legal-fold, .legal-meta span, .thanks-item, .m-card, .m-release-card, .m-shot, .m-notes, .m-row, .m-download, .not-found > div, .site-footer, body:not(.home) > p, .btn, .pill, .theme-toggle, .menu-toggle"
+    ".glass, .page-hero, .docs-card:not(.legal-body), .dl-card, .docs-nav, .note, .card, .version-card, .feature-row, .thanks-card, .app-frame, .cta-panel, .not-found-card, .redirect-card, .site-footer, .btn, .theme-toggle, .menu-toggle"
   ).forEach(function (el) {
     var originalBackgroundImage = el.style.backgroundImage;
     var baseBackgroundImage = window.getComputedStyle(el).backgroundImage;
@@ -97,25 +98,14 @@
         if (!rect.width || !rect.height) return;
         var x = ((e.clientX - rect.left) / rect.width) * 100;
         var y = ((e.clientY - rect.top) / rect.height) * 100;
-        el.style.setProperty(
-          "--gx",
-          x + "%"
-        );
-        el.style.setProperty(
-          "--gy",
-          y + "%"
-        );
-        var isDownloadSurface = el.matches(".m-download");
-        var glowSize = isDownloadSurface ? "1680px" : "420px";
-        var glowStops = isDownloadSurface
-          ? (document.documentElement.dataset.theme === "light"
-              ? "rgba(255,255,255,.68) 0%, rgba(122,190,255,.30) 34%, rgba(173,139,255,.16) 62%, transparent 100%"
-              : "rgba(255,255,255,.42) 0%, rgba(93,165,255,.28) 34%, rgba(158,121,255,.16) 62%, transparent 100%")
-          : (document.documentElement.dataset.theme === "light"
-              ? "rgba(255,255,255,.82) 0%, rgba(122,198,255,.34) 24%, rgba(173,139,255,.14) 54%, transparent 76%"
-              : "rgba(255,255,255,.58) 0%, rgba(93,181,255,.3) 25%, rgba(158,121,255,.14) 56%, transparent 78%");
+        el.style.setProperty("--gx", x + "%");
+        el.style.setProperty("--gy", y + "%");
+        var light = document.documentElement.dataset.theme === "light";
+        var glowStops = light
+          ? "rgba(255,255,255,.82) 0%, rgba(96,150,255,.26) 26%, rgba(103,232,249,.12) 54%, transparent 76%"
+          : "rgba(255,255,255,.5) 0%, rgba(79,140,255,.26) 26%, rgba(103,232,249,.12) 54%, transparent 76%";
         el.style.backgroundImage =
-          "radial-gradient(" + glowSize + " circle at " + x + "% " + y + "%, " +
+          "radial-gradient(420px circle at " + x + "% " + y + "%, " +
           glowStops + "), " + baseBackgroundImage;
       },
       { passive: true }

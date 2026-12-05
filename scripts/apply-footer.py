@@ -9,16 +9,16 @@ EN_FOOTER = io.open('scripts/footer-en.html', encoding='utf-8').read()
 RE_FOOTER = r'(?s)<footer class="site-footer">.*?</footer>'
 
 PAGES = [
-    ('index.html', ZH_FOOTER, 'assets/css/footer.css'),
-    ('about.html', ZH_FOOTER, 'assets/css/footer.css'),
-    ('guide.html', ZH_FOOTER, 'assets/css/footer.css'),
-    ('download.html', ZH_FOOTER, 'assets/css/footer.css'),
-    ('legal.html', ZH_FOOTER, 'assets/css/footer.css'),
-    ('en/index.html', EN_FOOTER, '../assets/css/footer.css'),
-    ('en/about.html', EN_FOOTER, '../assets/css/footer.css'),
-    ('en/guide.html', EN_FOOTER, '../assets/css/footer.css'),
-    ('en/download.html', EN_FOOTER, '../assets/css/footer.css'),
-    ('en/legal.html', EN_FOOTER, '../assets/css/footer.css'),
+    ('index.html', ZH_FOOTER, '/DomeAI/assets/css/site.css'),
+    ('about.html', ZH_FOOTER, '/DomeAI/assets/css/site.css'),
+    ('guide.html', ZH_FOOTER, '/DomeAI/assets/css/site.css'),
+    ('download.html', ZH_FOOTER, '/DomeAI/assets/css/site.css'),
+    ('legal.html', ZH_FOOTER, '/DomeAI/assets/css/site.css'),
+    ('en/index.html', EN_FOOTER, '/DomeAI/assets/css/site.css'),
+    ('en/about.html', EN_FOOTER, '/DomeAI/assets/css/site.css'),
+    ('en/guide.html', EN_FOOTER, '/DomeAI/assets/css/site.css'),
+    ('en/download.html', EN_FOOTER, '/DomeAI/assets/css/site.css'),
+    ('en/legal.html', EN_FOOTER, '/DomeAI/assets/css/site.css'),
 ]
 
 
@@ -38,12 +38,12 @@ for path, footer, href in PAGES:
     text = read(path)
     if '<footer class="site-footer">' in text:
         text = re.sub(RE_FOOTER, lambda _m: footer, text)
-    if 'footer.css' not in text:
-        text = text.replace(
-            '</head>',
-            '  <link rel="stylesheet" href="%s">\n</head>' % href,
-            1,
-        )
+        if 'site.css' not in text:
+            text = text.replace(
+                '</head>',
+                '  <link rel="stylesheet" href="%s">\n</head>' % href,
+                1,
+            )
     write(path, text)
     print('footer ->', path)
 

@@ -1,12 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dome AI</title>
+<title>正在前往使用指南 — Dome AI</title>
+<meta name="description" content="页面已移动到 Dome AI 官网，正在自动跳转到 /DomeAI/guide.html。">
 <link rel="canonical" href="https://liu7pro.github.io/DomeAI/guide.html">
 <meta http-equiv="refresh" content="0; url=/DomeAI/guide.html">
-<script>location.replace("/DomeAI/guide.html" + location.search + location.hash);</script>
+<meta name="theme-color" content="#070b13">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="正在前往使用指南 — Dome AI">
+<meta property="og:description" content="页面已移动到 Dome AI 官网，正在自动跳转到 /DomeAI/guide.html。">
+<meta property="og:url" content="https://liu7pro.github.io/DomeAI/guide.html">
+<meta property="og:image" content="https://liu7pro.github.io/DomeAI/assets/img/logo.png">
+<style>html{background:#070b13}html[data-theme="light"]{background:#f4f7fd}</style>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("domeos-theme-v2");
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+  <link rel="stylesheet" href="/DomeAI/assets/css/site.css?v=1">
 </head>
-<body><p>正在打开 <a href="/DomeAI/guide.html">使用指南</a>…</p></body>
+<body>
+  <div class="bg-scene" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <main class="redirect">
+    <div class="redirect-card">
+      <img src="/DomeAI/assets/img/logo.png" alt="">
+      <p class="redirect-eyebrow">Dome AI</p>
+      <h1>正在前往使用指南</h1>
+      <p>页面已移动到 Dome AI 官网，正在自动跳转…</p>
+      <div class="redirect-bar" aria-hidden="true"><i></i></div>
+      <p class="redirect-meta">/DomeAI/guide.html</p>
+      <p>若未自动跳转，请点击 <a href="/DomeAI/guide.html">Dome AI 使用指南</a>。</p>
+    </div>
+  </main>
+
+  <script>location.replace("/DomeAI/guide.html" + location.search + location.hash);</script>
+</body>
 </html>

@@ -25,9 +25,9 @@ Dome AI 的 GitHub Pages 静态站点位于 `DomeAI/` 目录，包含中英文�
 │   ├── about.html
 │   └── legal.html
 ├── DomeAI/assets/       # 网站样式、脚本与图片资源
-│   ├── css/style.css     # 全部样式（深色 / 浅色主题）
+│   ├── css/site.css      # 全站设计系统（Fluent 蓝令牌 + 组件，深色 / 浅色主题）
 │   ├── js/config.js      # 链接、版本号、安装包地址（改这一处即可）
-│   ├── js/main.js        # 主题切换、菜单、滚动动画、目录高亮
+│   ├── js/main.js        # 主题切换、菜单、滚动动画、目录高亮、版本同步
 │   ├── js/glass.js       # 玻璃高光、导航跟随高光、3D 倾斜、背景视差
 │   └── img/              # logo.png、icon-32.png、app.ico
 ├── .github/workflows/
@@ -46,9 +46,9 @@ Dome AI 的 GitHub Pages 静态站点位于 `DomeAI/` 目录，包含中英文�
   - `version` / `codename` / `releaseDate` / `fileSize` / `fileSizeEn`：全站版本信息（中/英）
   - `downloadUrl`：安装包直链，留空则跳转 Releases
 - **文案**：直接修改各 HTML 文件
-- **配色与排版**：`DomeAI/assets/css/style.css` 顶部的 CSS 变量
+- **配色与排版**：`DomeAI/assets/css/site.css` 顶部的 CSS 变量（深浅色各一套）
 - **玻璃效果**：给元素加上 `class="glass"` 即可，模糊强度由 CSS 变量 `--glass-blur` 控制
-- **入场动画**：每页顶部的 `.page-curtain` 在加载时淡出，配合首屏元素的延迟上浮
+- **入场动画**：每页顶部的 `.page-curtain` 在加载时淡出，配合 `.reveal` 元素的延迟上浮
 - **版本自动更新**：页面优先读取 `DomeAI/assets/data/release.json`，自动同步最新版本号、下载直链、文件大小和中文更新说明；GitHub Actions 每小时自动刷新该文件。请求失败时回退到 `config.js` 的静态值
 
 图标来自项目仓库 `Assets/logo.png`、`Assets/icon-32.png`、`Assets/app.ico`，替换时保持同名即可。

@@ -1,12 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dome AI</title>
+<title>Opening Dome AI — Dome AI</title>
+<meta name="description" content="This page has moved to the Dome AI site; you are being redirected to /DomeAI/en/.">
 <link rel="canonical" href="https://liu7pro.github.io/DomeAI/en/">
 <meta http-equiv="refresh" content="0; url=/DomeAI/en/">
-<script>location.replace("/DomeAI/en/" + location.search + location.hash);</script>
+<meta name="theme-color" content="#070b13">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Opening Dome AI — Dome AI">
+<meta property="og:description" content="This page has moved to the Dome AI site; you are being redirected to /DomeAI/en/.">
+<meta property="og:url" content="https://liu7pro.github.io/DomeAI/en/">
+<meta property="og:image" content="https://liu7pro.github.io/DomeAI/assets/img/logo.png">
+<style>html{background:#070b13}html[data-theme="light"]{background:#f4f7fd}</style>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("domeos-theme-v2");
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+  <link rel="stylesheet" href="/DomeAI/assets/css/site.css?v=1">
 </head>
-<body><p>正在打开 <a href="/DomeAI/en/">Dome AI</a>…</p></body>
+<body>
+  <div class="bg-scene" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <main class="redirect">
+    <div class="redirect-card">
+      <img src="/DomeAI/assets/img/logo.png" alt="">
+      <p class="redirect-eyebrow">Dome AI</p>
+      <h1>Opening Dome AI</h1>
+      <p>This page has moved to the Dome AI site. Redirecting…</p>
+      <div class="redirect-bar" aria-hidden="true"><i></i></div>
+      <p class="redirect-meta">/DomeAI/en/</p>
+      <p>If nothing happens, open <a href="/DomeAI/en/">Dome AI home</a>.</p>
+    </div>
+  </main>
+
+  <script>location.replace("/DomeAI/en/" + location.search + location.hash);</script>
+</body>
 </html>

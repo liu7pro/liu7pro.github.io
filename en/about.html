@@ -1,22 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page moved — DomeOS Team</title>
+<meta name="description" content="The about page has moved to the DomeOS Team site; you are being redirected.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://liu7pro.github.io/DomeOS-Team/en/about.html">
 <meta http-equiv="refresh" content="0; url=https://liu7pro.github.io/DomeOS-Team/en/about.html">
-<style>
-  html { background: #0e0b08; color: #f5efe3; font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif; }
-  body { min-height: 100vh; margin: 0; display: grid; place-items: center; text-align: center; padding: 24px; }
-  p { color: #b9ab99; font-size: 14px; line-height: 1.8; }
-  a { color: #e25a33; }
-</style>
-  <link rel="stylesheet" href="../assets/css/glass-finish.css?v=4">
+<meta name="theme-color" content="#070b13">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page moved — DomeOS Team">
+<meta property="og:description" content="The about page has moved to the DomeOS Team site; you are being redirected.">
+<meta property="og:url" content="https://liu7pro.github.io/DomeOS-Team/en/about.html">
+<meta property="og:image" content="https://liu7pro.github.io/DomeAI/assets/img/logo.png">
+<style>html{background:#070b13}html[data-theme="light"]{background:#f4f7fd}</style>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("domeos-theme-v2");
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+  <link rel="stylesheet" href="/DomeAI/assets/css/site.css?v=1">
 </head>
 <body>
-<p>The about page has moved to DomeOS Team.<br />Redirecting to <a href="https://liu7pro.github.io/DomeOS-Team/en/about.html">DomeOS Team · About</a>…</p>
-<script>location.replace("https://liu7pro.github.io/DomeOS-Team/en/about.html");</script>
-  <script src="../assets/js/glass.js"></script>
+  <div class="bg-scene" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <main class="redirect">
+    <div class="redirect-card">
+      <p class="redirect-eyebrow">DomeOS Team</p>
+      <h1>Opening DomeOS Team</h1>
+      <p>The about page has moved to the DomeOS Team site. Redirecting…</p>
+      <div class="redirect-bar" aria-hidden="true"><i></i></div>
+      <p class="redirect-meta">https://liu7pro.github.io/DomeOS-Team/en/about.html</p>
+      <p>If nothing happens, open <a href="https://liu7pro.github.io/DomeOS-Team/en/about.html">DomeOS Team · About</a>.</p>
+    </div>
+  </main>
+
+  <script>location.replace("https://liu7pro.github.io/DomeOS-Team/en/about.html");</script>
 </body>
 </html>

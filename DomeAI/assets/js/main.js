@@ -116,8 +116,10 @@
       });
     }
 
+    // release.json 的更新说明为中文，仅在中英文页面回填中文原文
     var notes = document.querySelector("[data-release-notes]");
-    if (notes && rel.body) {
+    var isZh = (document.documentElement.lang || "").toLowerCase().indexOf("zh") === 0;
+    if (notes && rel.body && isZh) {
       var items = rel.body
         .split(/\r?\n/)
         .map(function (line) {
@@ -207,7 +209,7 @@
     if (themeMeta) {
       themeMeta.setAttribute(
         "content",
-        theme === "light" ? "#f7f8fa" : "#0a0b0f"
+        theme === "light" ? "#f4f7fd" : "#070b13"
       );
     }
     if (persist) {
