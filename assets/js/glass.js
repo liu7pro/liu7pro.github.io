@@ -83,24 +83,47 @@
     );
   }
 
-  // 指针在玻璃上移动时更新高光位置
-  document.querySelectorAll(".glass").forEach(function (el) {
+  // Pointer light moves across the existing glass surfaces without changing layout.
+  document.querySelectorAll(
+    ".glass, .page-hero, .docs-card:not(.legal-body), .dl-card, .about-card, .docs-nav, .note, .legal-section, .legal-fold, .legal-meta span, .thanks-item, .m-card, .m-release-card, .m-shot, .m-notes, .m-row, .m-download .inner, .not-found > div, .site-footer, body:not(.home) > p, .btn, .pill, .theme-toggle, .menu-toggle"
+  ).forEach(function (el) {
+    var originalBackgroundImage = el.style.backgroundImage;
+    var baseBackgroundImage = window.getComputedStyle(el).backgroundImage;
+
     el.addEventListener(
       "pointermove",
       function (e) {
         var rect = el.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
+        var x = ((e.clientX - rect.left) / rect.width) * 100;
+        var y = ((e.clientY - rect.top) / rect.height) * 100;
         el.style.setProperty(
           "--gx",
-          ((e.clientX - rect.left) / rect.width) * 100 + "%"
+          x + "%"
         );
         el.style.setProperty(
           "--gy",
-          ((e.clientY - rect.top) / rect.height) * 100 + "%"
+          y + "%"
         );
+        var glowStops = document.documentElement.dataset.theme === "light"
+          ? "rgba(255,255,255,.82) 0%, rgba(122,198,255,.34) 24%, rgba(173,139,255,.14) 54%, transparent 76%"
+          : "rgba(255,255,255,.58) 0%, rgba(93,181,255,.3) 25%, rgba(158,121,255,.14) 56%, transparent 78%";
+        el.style.backgroundImage =
+          "radial-gradient(420px circle at " + x + "% " + y + "%, " +
+          glowStops + "), " + baseBackgroundImage;
       },
       { passive: true }
     );
+
+    el.addEventListener("pointerleave", function () {
+      if (originalBackgroundImage) {
+        el.style.backgroundImage = originalBackgroundImage;
+      } else {
+        el.style.removeProperty("background-image");
+      }
+      el.style.removeProperty("--gx");
+      el.style.removeProperty("--gy");
+    });
   });
 
   // 跟随指针的环境微光

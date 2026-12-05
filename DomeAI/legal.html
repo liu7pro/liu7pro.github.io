@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户协议与隐私政策 — Dome AI</title>
+  <meta name="description" content="DomeOS Team 社区规范、Soto Player-Community 与 Dome AI 的用户协议和隐私政策，以及镜像站与官网说明。">
+  <link rel="canonical" href="https://liu7pro.github.io/DomeAI/legal.html">
+  <meta name="theme-color" content="#0a0b0f">
+  <meta name="color-scheme" content="dark light">
+  <link rel="alternate" hreflang="zh-CN" href="https://liu7pro.github.io/DomeAI/legal.html">
+  <link rel="alternate" hreflang="en" href="https://liu7pro.github.io/en/legal.html">
+  <link rel="alternate" hreflang="x-default" href="https://liu7pro.github.io/DomeAI/legal.html">
+  <link rel="icon" href="assets/img/app.ico" sizes="any">
+  <link rel="icon" href="assets/img/icon-32.png" type="image/png">
+  <style>
+    html { background: #0a0b0f; color-scheme: dark; }
+    html[data-theme="light"] { background: #f7f8fa; color-scheme: light; }
+    .page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0a0b0f;
+      pointer-events: none;
+      animation: curtain-out 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+    html[data-theme="light"] .page-curtain { background: #f7f8fa; }
+    @keyframes curtain-out { to { opacity: 0; visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) { .page-curtain { display: none; } }
+  </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("domeos-theme-v2");
+        if (t !== "light" && t !== "dark") {
+          t =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+  <link rel="stylesheet" href="assets/css/footer.css">
+<style>
+  .legal-body { line-height: 1.85; }
+  .legal-body h2 { margin: 40px 0 14px; font-size: 22px; line-height: 1.4; letter-spacing: -.01em; }
+  .legal-body h2:first-child { margin-top: 4px; }
+  .legal-body h3 { margin: 26px 0 8px; font-size: 15.5px; line-height: 1.5; color: var(--text, #e8eef8); }
+  .legal-body p { margin: 0 0 10px; color: var(--muted, #9aa8bd); }
+  .legal-body strong { color: var(--text, #e8eef8); }
+  .legal-body ul { margin: 0 0 14px; padding-left: 20px; }
+  .legal-body li { margin: 5px 0; color: var(--muted, #9aa8bd); }
+  .legal-body a { color: var(--accent, #4f8cff); text-decoration: underline; text-underline-offset: 3px; }
+  .legal-body blockquote {
+    margin: 16px 0 20px; padding: 14px 18px; border-radius: 12px;
+    border: 1px solid var(--border, rgba(255,255,255,.10));
+    border-left: 3px solid var(--accent, #4f8cff);
+    background: var(--card, rgba(255,255,255,.04));
+  }
+  .legal-body blockquote p:last-child { margin-bottom: 0; }
+  .legal-body table {
+    display: block; width: 100%; overflow-x: auto; margin: 16px 0 20px;
+    border-collapse: collapse; font-size: 13px;
+  }
+  .legal-body th, .legal-body td {
+    border: 1px solid var(--border, rgba(255,255,255,.12));
+    padding: 8px 10px; text-align: left; vertical-align: top;
+  }
+  .legal-body th { background: rgba(127,127,127,.10); color: var(--text, #e8eef8); font-weight: 600; }
+  .legal-body td { color: var(--muted, #9aa8bd); }
+  .legal-body code {
+    padding: 1px 5px; border-radius: 5px; font-size: .92em;
+    background: rgba(127,127,127,.14);
+  }
+</style>
+  <link rel="stylesheet" href="assets/css/glass-finish.css?v=4">
+</head>
+<body>
+
+  <div class="page-curtain" aria-hidden="true"></div>
+
+  <div class="bg-scene" aria-hidden="true">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+    <span class="grain"></span>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="header">
+    <div class="container nav glass">
+      <a class="brand" href="index.html" aria-label="Dome AI 首页">
+        <img class="mark" src="assets/img/logo.png" alt="">
+        <span>Dome AI</span>
+        <span class="nav-version">v4.0</span>
+      </a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <nav class="nav-links" id="navLinks">
+        <span class="nav-hover" aria-hidden="true"></span>
+        <a href="index.html#features">功能</a>
+        <a href="guide.html">使用指南</a>
+        <a href="download.html">下载</a>
+        <a class="nav-privacy" href="legal.html" aria-label="用户协议与隐私政策" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.6-8 9.5C7.4 20.6 4 16.5 4 12V7l8-4z"/><path d="m9 12 2 2 4-4"/></svg>
+          隐私
+        </a>
+        <a href="#" data-link="github" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换明暗主题">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="download.html">下载</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <div class="crumbs"><a href="index.html">首页</a><span>/</span><span>用户协议与隐私政策</span></div>
+        <h1>用户协议与隐私政策</h1>
+        <p>DomeOS Team 社区规范、Soto Player-Community 与 Dome AI 的用户协议和隐私政策，以及镜像站与官网说明。</p>
+      </div>
+    </section>
+
+    <div class="container docs">
+      <aside class="docs-nav" aria-label="目录">
+        <div class="group">目录</div>
+        <a href="#team">社区规范</a>
+        <a href="#soto">Soto Player-Community</a>
+        <a href="#legspcpd">LegspCpd 镜像站</a>
+        <a href="#sites">官网说明</a>
+        <a href="#ai">Dome AI 协议与隐私</a>
+        <a href="#closing">结语与鸣谢</a>
+      </aside>
+
+      <div class="docs-body">
+        <div class="note">
+          <span>本页内容来自 DomeOS Team 发布的《#DomeOS Apps 及系统用户协议与隐私政策》。如与软件内展示的版本存在差异，以随软件发布的最新版本为准。</span>
+        </div>
+
+        <article class="docs-card legal-body">
+<section id="team" class="legal-section">
+<h2>DomeOS Team 社区规范</h2>
+<p>欢迎加入 DomeOS Team ！</p>
+<h3>1、违规、违纪行为与网络安全问题：</h3>
+<p>对于其它的第三方系统不持有敌对态度，要进行互相学习，坚持求同存异的共同方针，且严禁发布任何《中华人民共和国网络安全法》中禁止的言论，群聊可以闲聊，也可以聊与系统无关的内容，涩图不发多即可，补充：禁止群员开黄色玩笑，第一次禁言警告，第二次踢</p>
+<h3>2、对于系统的功能性与bug反馈：</h3>
+<p>直接在群里 @wslaoliu7a，您也可以在 DomeOS Team QQ群 里反馈</p>
+<h3>3、对于系统的兼容性问题：</h3>
+<p>如果你察觉运行时出现卡死黑屏的现象，请立刻进入你的PE后重装原版系统，如果是以上系统对您配件造成的问题不予保障</p>
+<h3>4、系统的安装与使用：</h3>
+<p>目前 FireflyOS 与 DomeOS-Next 已上线，之后会陆续上线 MinecraftOS / AlmightyOS</p>
+<h3>5、系统的下载链接：</h3>
+<p>一切以 @wslaoliu7a &amp; @VMwareLY14 发表的网盘与QQ闪传及 LegspCpd 的下载站为准</p>
+<p>”DomeOS Team“ 指更改 Windows 的一个团队，如果需要完整出错少版本请使用微软原版 6、关于群聊聊天内容： 任何人无权干涉聊天内容（违规骂人除外），消除掉一切的类别歧视，如果有意义不同使用友好的语言来沟通与交流（2026.8.29 的反面教材：QQ：3674578357，QQ名为MC-里加域，因玩迷你世界娱乐时无缘无故刷屏，下为附图，并不是因为歧视mc而是因为有人的电脑带不动）</p>
+<p>杜绝一切此类情节，一经再次发现直接ban，且我们有权利认为属于“无底线追星行为”</p>
+<h3>7、拒绝任何的吵架与网暴行为： 例如：他做的这和***一样（指辱骂他人的对话） 这类有原因但辱骂他人的对话，我们进行处理的方式为直接踢出，但如果自己觉得冤可以找群主或群管解释说明原因，届时会给予更好且不违反纪律的方法解决问题，包括私聊，单开群，但不限于协助辱骂，会中间协调与帮助恢复友好交流氛围</h3>
+<h3>8、关于 FireflyOS、DomeOS-Next 添加功能建议的上报： 1、您可以直接在群里 @wslaoliu7a</h3>
+<h3>2、您可以以暂时会话的形式和 @wslaoliu7a 交谈，不添加时请表示理解，可能原因为“这个功能没有必要，这个功能不可添加“等不抗力因素，但一般情况下都会采纳并理解 3、您可以发邮件至 DomeOS-Team@outlook.com 或 FireflyOS-Next@outlook.com</h3>
+<h3>4、提建议时，您可以用友善谦虚的语气来上报，但不要用质问，质疑和命令的语气说话，遇到系统内恶性bug时可能为 Windows 出现的bug，此为不可抗因素；如果为美化出现的问题你可以尽管提出意见 9、关于 Soto Player-Community 的隐私政策与用户协议： 以下为 Soto Player-Community 内容：</h3>
+</section>
+<section id="soto" class="legal-section">
+<h2>Soto Player-Community 用户协议与免责声明</h2>
+<p><strong>版本：v2.39（Soto Player-Community &amp; DomeOS Team）</strong></p>
+<p><strong>生效日期：2026 年 5 月 29 日</strong></p>
+<p><strong>最近更新：2026 年 8 月 7 日</strong></p>
+<h3>0. 在阅读之前：</h3>
+<p>Soto Player-Community 不支持 Windows 7 及 Windows 8.1 及以下的系统，如果需要使用请升级到 14393.9234 及以上的版本。</p>
+<p>使用 Soto Player-Community 造成的财产损失不给予赔偿。</p>
+<p>欢迎使用 Soto Player-Community（以下简称“本软件”）。本软件是一款免费、开源的跨平台桌面音乐播放器，基于 SPlayer-Next 二次开发。在您下载、安装、复制、运行或以任何方式使用本软件之前，请务必认真阅读并充分理解本协议的全部内容，尤其是以加粗或其他显著方式标识的免除或限制责任、争议解决与适用法律等条款。</p>
+<p>如您不同意本协议的任何内容，请立即停止安装与使用并删除本软件。您一旦下载、安装或使用本软件，即视为已阅读、理解并同意接受本协议的全部条款。 若您是未成年人，请在监护人陪同下阅读并决定是否使用本软件。</p>
+<p>*DomeOS Team 指一个精简优化 Windows 的团队，届时此应用会在 DomeOS Team 的系统内存在（内置 Soto Player-Community的系列：FireflyOS，DomeOS-Next，AlmightyOS），此应用在 7/8.1 中不予内置。</p>
+<h3>1. 名词定义</h3>
+<p>为便于理解，本协议中下列术语的含义如下：</p>
+<ul>
+<li>“开发者”：指本软件的著作权人及开源贡献者，即 GitHub 用户 Fantasy-XY808 及项目贡献者；本软件基于 SPlayer-Dev/SPlayer-Next 二次开发，原上游著作权归 imsyy 及 SPlayer-Dev 组织所有。</li>
+<li>“用户”/“您”：指下载、安装或使用本软件的个人或组织。</li>
+<li>“本地内容”：指存储于您自有设备本地或您有权访问的存储介质中的音频文件。</li>
+<li>“在线平台”：指由第三方独立运营的公开在线音乐服务平台。</li>
+<li>“自建媒体服务器”：指由您自行部署或有权访问的 Subsonic / Navidrome / OpenSubsonic / Airsonic / Gonic / LMS / Jellyfin / Emby 等媒体服务。</li>
+<li>“第三方插件”/“音源”：指由您自本地或网络导入的、用于扩展本软件音乐能力的第三方脚本（包括兼容 LX Music 格式的插件），其由第三方社区开发与维护。</li>
+</ul>
+<h3>2. 软件性质与定位</h3>
+<p>2.1 本软件是一款纯客户端工具软件（Client-side Tool Software），其核心功能为：对您本地设备中的音频文件进行解码、播放、整理与管理，并在您主动配置的前提下，作为客户端与上述在线平台、自建媒体服务器或第三方插件进行交互。</p>
+<p>2.2 本软件以学习、技术研究与交流为目的开源发布，不以营利为目的，不接受任何商业合作、商业捐赠或商业授权，亦不对任何商业用途提供保证或支持。</p>
+<p>2.3 本软件自身不提供、不存储、不缓存（除必要的本地播放缓存外）、不分发任何音频内容资源，亦不内置、不预置任何在线平台账号、第三方音源或受版权保护的内容。本软件不是内容提供者、不是信息发布平台、不是网络存储服务提供者。</p>
+<p>2.4 本软件中一切音频、封面、歌词等内容均来源于：1.您的本地内容；2.您主动连接的在线平台或自建媒体服务器；3.您主动导入的第三方插件所返回的数据。开发者对上述内容的合法性、准确性、完整性、可用性及时效性均不作任何担保，亦不承担任何责任。</p>
+<h3>3. 开源许可（AGPL-3.0）</h3>
+<p>3.1 本软件依据 GNU Affero General Public License v4.0（AGPL-3.0） 授权发布。完整许可证文本见随附的 LICENSE 文件。</p>
+<p>3.2 您在使用、复制、修改或再分发本软件时，必须遵守 AGPL-3.0 的全部约定，包括但不限于：</p>
+<ul>
+<li>保留原始版权声明、许可声明与免责声明；</li>
+<li>在分发本软件或其衍生作品时，向接收方提供完整且可构建的对应源代码；</li>
+<li>对所作的修改予以显著标识；</li>
+<li>不得对本软件附加任何与 AGPL-3.0 相抵触的额外限制。</li>
+</ul>
+<p>3.3 网络远程交互条款（AGPL 核心）：若您修改本软件，并通过计算机网络向第三方提供与之交互的服务（包括但不限于 Web、API 或远程访问），您必须依据 AGPL-3.0 第 13 条向该等用户提供您所运行版本的完整对应源代码。</p>
+<p>3.4 本软件官方源代码托管地址为：&lt;https://github.com/Fantasy-XY808/Soto-Player-Community&gt;；上游项目地址：&lt;https://github.com/SPlayer-Dev/SPlayer-Next&gt;。</p>
+<p>3.5 当本协议与 AGPL-3.0 就开源、源码提供等事项存在冲突时，以 AGPL-3.0 的相关约定为准；本协议其余条款（如免责、责任限制、使用规范等）作为 AGPL-3.0 之外的附加使用条件继续有效。</p>
+<p>3.6 遵循 Github 及其它开源软件协议</p>
+<p>4.1 在您遵守本协议及 AGPL-3.0 的前提下，开发者授予您一项非排他、可撤销、不可转让的许可，允许您在自有设备上安装与使用本软件，用于个人合法的音乐播放与管理。</p>
+<p>4.2 您不得实施下列行为：</p>
+<ul>
+<li>利用本软件从事任何违反您所在国家或地区法律法规的活动；</li>
+<li>将本软件用于侵犯任何第三方著作权、邻接权、商标权或其他合法权益的用途；</li>
+<li>绕过、破坏在线平台或自建媒体服务器的技术保护措施、访问控制或服务条款；</li>
+<li>将本软件、本软件的名称或标识用于任何商业销售、商业捆绑、付费分发或虚假宣传；</li>
+<li>借助本软件进行批量抓取、爬取、转售内容，或搭建对外提供受版权内容的服务。</li>
+</ul>
+<h3>5. 在线功能与第三方服务（重点条款）</h3>
+<p>本条为本软件法律风险的核心提示，请您务必仔细阅读。</p>
+<p>5.1 在线平台接入</p>
+<p>5.1.1 本软件提供与第三方在线平台进行交互的通用客户端能力。该等能力的工作原理为：在您主动发起请求时，从相关平台公开的服务接口拉取数据，经必要的筛选、整理后在本地呈现。</p>
+<p>5.1.2 上述在线平台均由其各自的运营方独立运营，与开发者无任何关联、合作或授权关系。您对在线平台的访问与使用，同时受该平台自身的用户协议、隐私政策及版权规则约束，您应自行阅读并遵守。</p>
+<p>5.1.3 开发者不控制、不干预、不参与在线平台的数据生产与传输过程，对其内容的合法性、可用性、稳定性及因平台规则调整、接口变更、账号封禁等导致的功能失效不承担任何责任。</p>
+<p>5.2 自建媒体服务器</p>
+<p>5.2.1 本软件支持连接由您自行部署或有权访问的自建媒体服务器。相关服务器地址、账号、密码等连接信息均由您自行提供与保管。</p>
+<p>5.2.2 您应确保您对所连接服务器及其中内容拥有合法的访问与使用权利。因您连接的服务器内容违法、侵权或服务器自身故障所产生的一切后果，由您自行承担。</p>
+<p>5.3 第三方插件与音源</p>
+<p>5.3.1 本软件提供开放的插件扩展机制（包括对 LX Music 格式插件的兼容）。该机制为中立的技术接口，默认不指向任何特定服务，亦不内置、不推荐、不分发任何具体音源或插件。</p>
+<p>5.3.2 所有第三方插件均由第三方社区独立开发与维护，需由您主动从本地或网络导入后方可启用。开发者无法审核、无法控制第三方插件的行为、来源与所返回的内容，对其合法性、安全性、稳定性、准确性不作任何担保。</p>
+<p>5.3.3 第三方插件本质上为可执行脚本，可能存在安全风险（如恶意代码、数据窃取等）。您应自行评估并审慎导入来源不明的插件，由此产生的一切风险与后果由您自行承担。</p>
+<p>5.4 版权数据处理义务</p>
+<p>5.4.1 您在使用本软件与在线平台或第三方插件交互的过程中，可能产生受版权保护的临时数据（如播放链接、歌曲信息、歌词、封面等）。对于该等版权数据，开发者及本软件不主张任何所有权。</p>
+<p>5.4.2 该等版权数据仅可用于您个人的试听与学习研究，不得用于任何商业或公开传播用途。您应在产生该等版权数据后的 24 小时内将其从您的设备中清除。 如您需要长期、完整地欣赏相关内容，请通过正版渠道购买、订阅并支持版权方。</p>
+<h3>6. 账号与凭据</h3>
+<p>6.1 当您主动登录在线平台或连接自建媒体服务器时，本软件可能需要处理相应的账号、密码、Cookie、令牌等凭据。</p>
+<p>6.2 上述凭据仅用于您所请求的功能本身，并仅存储于您的本地设备（其中流媒体服务器凭据通过操作系统提供的 safeStorage 加密保存）。开发者不会、也无技术能力将其上传至开发者控制的任何服务器。</p>
+<p>6.3 您有义务妥善保管自身账号与凭据。因您泄露凭据、设备失窃或操作不当造成的损失，由您自行承担。</p>
+<p>6.4 如您的账号在使用 Soto Player-Community 时造成了封号，我们团队不给予任何支持。</p>
+<h3>7. 知识产权及版权问题</h3>
+<p>7.1 本软件本体（不含第三方开源组件及第三方插件）的著作权及其他知识产权，在 AGPL-3.0 授权范围之外，归开发者所有。</p>
+<p>7.2 “Soto Player-Community”“SPlayer”“SPlayer Next”等名称、标识及相关视觉设计的权益归各自开发者所有，未经许可，您不得用于可能造成混淆、误导或商业目的的场景。</p>
+<p>7.3 本软件不对您经由其访问的任何第三方内容主张权利，亦不构成对该等内容的任何授权或许可。各在线平台、自建媒体服务器及第三方插件中内容的知识产权，归其各自权利人所有。</p>
+<h3>8. 用户行为与法律责任</h3>
+<p>8.1 您承诺以合法、正当的方式使用本软件，并对自身的一切使用行为及其后果独立承担全部法律责任。</p>
+<p>8.2 您通过本软件播放、下载、处理或管理的任何内容，应至少满足下列条件之一：您依法拥有该内容的著作权或邻接权；您已取得权利人的合法授权；或属于法律允许的合理使用范畴。</p>
+<p>8.3 本软件不对用户行为进行监控、审查、过滤或干预，开发者对用户因下列行为产生的任何争议、索赔或法律责任不承担责任：版权侵权、非法传播、商业滥用、违反在线平台服务条款，或违反所在地监管政策等。</p>
+<p>8.4 如因您违反本协议或相关法律法规，导致开发者遭受第三方索赔、行政处罚或其他损失的，您应当负责赔偿并使开发者免责。</p>
+<h3>9. 隐私与数据</h3>
+<p>9.1 本软件默认不收集、不上传任何可识别您个人身份的信息，不内置任何遥测、行为追踪或商业统计模块。</p>
+<p>9.2 本软件运行所需的全部数据（包括配置、音乐库索引、播放队列、播放历史与收藏记录、封面缓存、日志等）均存储于您的本地设备，由您完全掌控，可随时清除。播放统计仅在本地生成与使用，用于向您本人呈现使用数据。</p>
+<p>9.3 当您使用涉及网络的功能（在线平台、自建媒体服务器、第三方插件、检查更新等）时，相应的网络请求会直接在您的设备与对应的第三方服务之间进行，该等数据交互由您自行发起与控制，并受相应第三方的隐私政策约束。</p>
+<p>9.4 本软件可选支持 Discord 状态展示等集成功能，仅在您主动启用时生效，相关信息按对应第三方服务的规则处理。</p>
+<h3>10. 官方分发渠道与安全风险</h3>
+<p>10.1 唯一官方渠道：本软件仅通过 GitHub 官方仓库 &lt;https://github.com/Fantasy-XY808/Soto-Player-Community&gt; 发布；上游项目地址 &lt;https://github.com/SPlayer-Dev/SPlayer-Next&gt;。</p>
+<p>10.2 非官方分发声明：任何第三方网站、网盘、应用商店、论坛或个人对本软件的转载、镜像、重新打包或再分发，均不受开发者控制、未经开发者验证，不构成官方发布行为。</p>
+<p>10.3 安全风险提示：通过非官方渠道获取的安装包可能存在被篡改、植入恶意代码、捆绑广告或后门、窃取数据、功能异常或版本过期等风险。因使用非官方版本所致的任何损失、数据泄露、安全事件或法律风险，均由您自行承担，开发者概不负责。</p>
+<h3>11. 软件更新</h3>
+<p>11.1 本软件可能内置在线检查与下载更新的功能，用于获取官方仓库发布的新版本。更新功能的启用与执行以您的选择为准。</p>
+<p>11.2 开发者不保证为任何特定版本提供持续更新或维护，亦有权随时变更、暂停或终止本软件的开发与发布。</p>
+<h3>12. 第三方开源组件</h3>
+<p>12.1 本软件使用了若干第三方开源软件与库（如 Electron、Vue、FFmpeg、rodio 等）。各组件的著作权与许可证归其原作者所有。</p>
+<p>12.2 您在使用本软件时，应同时遵守相关第三方组件各自许可证的约定。相关声明以项目源代码及其依赖清单中的许可信息为准。</p>
+<h3>13. 免责声明</h3>
+<p>13.1 本软件按“现状（AS IS）”与“现有可用（AS AVAILABLE）”提供，开发者不对本软件作出任何明示或默示的保证。</p>
+<p>13.2 在适用法律允许的最大范围内，开发者明确否认下列默示担保，包括但不限于：适销性、特定用途适用性、不侵权、所有权担保、持续可用性及数据完整性。</p>
+<p>13.3 开发者不保证：本软件无任何缺陷或错误；本软件运行不中断、绝对安全或不受病毒侵害；本软件与您的全部软硬件环境兼容；任何在线功能或第三方服务持续可用。</p>
+<p>13.4 对于因使用或无法使用本软件，或因在线平台、自建媒体服务器、第三方插件而产生的下列情形，开发者不承担责任：数据丢失或损坏、设备故障、业务中断、收益或商誉损失、安全漏洞被利用，以及任何违法使用所致的后果。</p>
+<h3>14. 责任限制</h3>
+<p>14.1 在适用法律允许的最大范围内，无论基于合同、侵权或任何其他法律理论，开发者对您或任何第三方均不承担任何间接、附带、特殊、惩罚性或后果性损害赔偿责任。</p>
+<p>14.2 在任何情况下，开发者就本协议及本软件所应承担的赔偿责任总额，以您为获取本软件而向开发者实际支付的费用（如有）为限；鉴于本软件免费提供，该上限通常为人民币 0 元（¥0.00）。</p>
+<p>14.3 部分国家或地区的法律不允许排除或限制某些默示担保或特定损害责任，在该等法律强制适用的范围内，上述免责与责任限制可能不适用于您；但本协议各项免责与责任限制在法律允许的最大范围内仍然有效。</p>
+<h3>15. 未成年人保护</h3>
+<p>15.1 本软件不面向无民事行为能力人专门设计。若您为限制民事行为能力人，请在监护人的同意与指导下使用本软件。</p>
+<p>15.2 监护人应承担起对未成年人使用本软件的监督责任，并就未成年人的使用行为及后果负责。</p>
+<h3>16. 协议的变更</h3>
+<p>16.1 开发者有权根据法律法规变化或软件功能调整，适时修订本协议。修订后的协议将随新版本软件或在官方渠道发布。</p>
+<p>16.2 协议修订后，您继续使用本软件即视为接受修订后的内容；若您不同意，应停止使用本软件。</p>
+<h3>17. 适用法律与争议解决</h3>
+<p>17.1 本协议的订立、效力、解释、履行及争议解决，均适用中华人民共和国大陆地区的法律（不含其冲突法规则）。如您在其他法域使用本软件，您还应遵守当地适用的强制性法律规定。</p>
+<p>17.2 因本协议引起的或与本协议相关的任何争议，双方应首先友好协商解决；协商不成的，任一方均可依法向有管辖权的人民法院提起诉讼。</p>
+<h3>18. 其他条款</h3>
+<p>18.1 可分割性：本协议任一条款被认定为无效或不可执行的，不影响其余条款的效力，该等条款应在法律允许范围内被尽可能贴近原意地解释执行。</p>
+<p>18.2 完整协议：本协议（连同 AGPL-3.0 及第三方组件许可）构成您与开发者之间就本软件使用所达成的完整约定。</p>
+<p>18.3 不弃权：开发者未行使或延迟行使本协议项下任何权利，不构成对该权利的放弃。</p>
+<p>18.4 无背书关系：本协议不在您与开发者之间设立任何代理、合伙、雇佣或合营关系；本软件对其交互的任何第三方服务均不作背书或担保。</p>
+<p>18.5 使用自带音源时的隐私问题：详细参考 https://st.music.163.com/official-terms/privacy</p>
+<h3>19. 联系方式</h3>
+<p>如对本协议有任何疑问、意见或需要反馈问题，您可通过以下方式联系：</p>
+<ul>
+<li>GitHub 仓库：https://github.com/Fantasy-XY808/Soto-Player-Community</li>
+<li>问题反馈：https://github.com/Fantasy-XY808/Soto-Player-Community/issues</li>
+<li>Soto Player-Community QQ群：https://qm.qq.com/q/qAwQHWuiNa</li>
+<li>DomeOS Team QQ群：https://qm.qq.com/q/tPMVuSxZC0</li>
+<li>上游仓库：https://github.com/SPlayer-Dev/SPlayer-Next</li>
+</ul>
+<h3>20. 软件更新</h3>
+<p>对于仍在使用老版本的用户我们持理解状态，但 Soto Player-Community 遵循 生命周期支持（LTS），但如果在使用老版本遇到无法解决的问题，我们实时乐意为您采取后续步骤。</p>
+<p>考虑到目前 Soto Player-Community 的软件更新使用的是来自 Github 仓库 的地址，所以 DomeOS Team 将在此版本之后提供镜像站支持，届时访问不上可以前往更新。</p>
+<p>https://1828519954.share.123pan.cn/123pan/JNfljv-l4bfv</p>
+<p>本软件为自由软件（Free Software），免费提供且不附带任何商业服务承诺。请尊重音乐版权，支持正版，理性使用。</p>
+<p>Soto Player-Community 团队</p>
+<h3>10、关于 #星澜幻屿 Minecraft 服务器： #星澜幻屿 为 @平衡的白泽 所开设的服务器，所有解释权归他本人所有 可以前往 H和林海的MC服务器运营委员会 了解更多</h3>
+</section>
+<section id="legspcpd" class="legal-section">
+<h2>LegspCpd 镜像站隐私政策与免责声明</h2>
+<h3>11、关于 LegspCpd 的镜像站使用的隐私政策与用户协议： 本网站（alist.legspcpd.top）为 @LegspCpd 用OpenListNext制作，项目地址为 https://github.com/OpenListTeam/OpenList</h3>
+<p>本网站遵循AGPL-3.0 license 开发许可，此过程中不会收集任何人的信息 以下为 OpenListNext 的免责声明，此网站同样遵循，内容如下： 免责声明</p>
+<p>OpenList 是一个由 OpenList 团队独立维护的开源项目，遵循 AGPL-3.0 许可证，致力于保持完整的代码开放性和修改透明性。</p>
+<p>我们注意到社区中出现了一些与本项目名称相似的第三方项目，如 OpenListApp/OpenListApp，以及部分采用相同或近似命名的收费专有软件。为避免用户误解，现声明如下：</p>
+<p>OpenList 与任何第三方衍生项目无官方关联。</p>
+<p>本项目的全部软件、代码与服务由 OpenList 团队维护，可在 GitHub 免费获取。</p>
+<p>项目文档与 API 服务均主要依托于 Cloudflare 提供的公益资源，目前无任何收费计划或商业部署，现有功能使用不涉及任何支出。</p>
+<p>我们尊重社区的自由使用与衍生开发权利，但也强烈呼吁下游项目：</p>
+<p>不应以“OpenList”名义进行冒名宣传或获取商业利益；</p>
+<p>不得将基于 OpenList 的代码进行闭源分发或违反 AGPL 许可证条款。</p>
+<p>为了更好地维护生态健康发展，我们建议：</p>
+<p>明确注明项目来源，并以符合开源精神的方式选择适当的开源许可证；</p>
+<p>如涉及商业用途，请避免使用“OpenList”或任何会产生混淆的方式作为项目名称；</p>
+<p>若需使用本项目位于 OpenListTeam/Logo 下的素材，可在遵守协议的前提下进行修改后使用。</p>
+<p>感谢您对 OpenList 项目的支持与理解。</p>
+<p>此网站为 @LegspCpd 独自运营建设，遇到访问不上的情况还请再次重试或者加入 QQ群反馈连接问题，如果成功解决问题那么感谢您对 alist.legspcpd.top 的支持！</p>
+</section>
+<section id="sites" class="legal-section">
+<h2>官网说明</h2>
+<p>FireflyOS 官网：<a href="https://liu7pro.github.io/FireflyOS/">https://liu7pro.github.io/FireflyOS/</a></p>
+<p>DomeOS-Next 官网：<a href="https://liu7pro.github.io/DomeOS-Next/">https://liu7pro.github.io/DomeOS-Next/</a></p>
+<p>DomeOS Team 官网：<a href="https://liu7pro.github.io/DomeOS-Team/">https://liu7pro.github.io/DomeOS-Team/</a></p>
+<p>Dome AI 官网：<a href="https://liu7pro.github.io/DomeAI/">https://liu7pro.github.io/DomeAI/</a></p>
+<p>这些网站不会收集您的任何信息，在这里感谢 @szyiye 的建议与帮助！如果遇到问题请直接反馈。</p>
+</section>
+<section id="ai" class="legal-section">
+<h2>Dome AI 用户协议与隐私政策</h2>
+<p><strong>版本：4.0</strong></p>
+<p><strong>生效日期：2026年11月21日</strong></p>
+<p><strong>最近更新：2026年11月21日</strong></p>
+<blockquote>
+<p><strong>重要提示</strong></p>
+<p>Dome AI 可以在您的电脑上读写文件、创建和删除目录、执行系统命令、访问网络、驱动微信 / QQ 窗口发送消息，部分功能还可以控制鼠标、键盘和屏幕。这些操作以您的 Windows 用户账户权限执行，<strong>没有额外的沙箱隔离，也没有撤销功能</strong>。</p>
+<p>请在安装、授权或让模型执行任何操作之前，完整阅读本文件。若您不同意本文件的任何内容，请停止安装和使用，并删除本软件。</p>
+</blockquote>
+<p>本文件由两部分组成：</p>
+<ul>
+<li><strong>第一部分：用户协议</strong>——约定您与开发者之间的权利义务、使用规则和责任边界。</li>
+<li><strong>第二部分：隐私政策</strong>——说明本软件如何处理您的信息，以及信息何时会离开您的设备。</li>
+</ul>
+<h2>第一部分 用户协议</h2>
+<h3>一、定义</h3>
+<p>1.1 <strong>“本软件”</strong>：指 Dome AI 桌面客户端程序、随附文件、安装包及其后续版本。</p>
+<p>1.2 <strong>“开发者”</strong>：指本软件的著作权人、维护者及开源贡献者。本软件由 DomeOS Team 维护，具体运营主体以软件发布页面载明的信息为准。</p>
+<p>1.3 <strong>“模型服务商”</strong>：指由您自行选择并配置的第三方人工智能服务提供方，包括但不限于 DeepSeek、OpenAI、Anthropic、Google Gemini、xAI、Mistral、Cohere、Perplexity、OpenRouter、Groq、Together、Fireworks、DeepInfra、Cerebras、SambaNova、NVIDIA NIM、Hugging Face Inference、Novita、Hyperbolic、GitHub Models、SiliconFlow、无问芯穹、火山方舟、阿里云百炼、智谱、月之暗面、MiniMax、百度千帆、讯飞星火、腾讯混元、百川、阶跃星辰、零一万物、商汤日日新等，以及您自行部署的 Ollama、LM Studio、vLLM、llama.cpp 或其它 OpenAI 兼容服务。</p>
+<p>1.4 <strong>“工作区”</strong>：指您在设置中选定并授权本软件读写的工作目录。</p>
+<p>1.5 <strong>“工具”</strong>：指本软件提供给模型调用的本机能力，包括但不限于列出目录、读取文件、写入文件、修改文件、创建目录、移动或重命名、删除、查找文件、搜索文件内容、执行命令、搜索网页、读取网页、查找和发送微信 / QQ 消息、查看和启动游戏、生成图片、生成视频、分析图片、语音识别、语音合成、桌面自动化等。</p>
+<p>1.6 <strong>“本机数据”</strong>：指本软件在您的电脑上生成、保存或处理的配置、密钥、对话、附件、记忆、模型、生成内容、日志等数据。</p>
+<h3>二、软件性质与许可</h3>
+<p>2.1 本软件是一款<strong>运行在您本机的桌面 AI 客户端</strong>。它的作用是：把您的指令转达给您配置的模型服务商，并把模型返回的工具调用意图在您的电脑上执行。</p>
+<p>2.2 本软件<strong>不提供任何模型服务</strong>，不内置、不转售、不代理任何模型能力。模型由您选择的服务商提供，费用、额度、限流和服务质量由您与该服务商直接约定。</p>
+<p>2.3 本软件<strong>不是内容提供者，也不是信息发布平台</strong>，不对外提供内容分发服务。随软件附带的示例音乐、图片等素材仅用于功能演示，其权利归各自权利人所有；模型生成的内容由模型服务商和您共同决定，开发者不参与生成过程。</p>
+<p>2.4 本软件的源代码以 <strong>MIT License</strong> 发布，完整许可文本见安装目录下的 <code>LICENSE</code> 文件。本软件同时包含若干第三方开源组件，例如 .NET、Windows App SDK / WinUI 3、NAudio、LLamaSharp、sherpa-onnx、System.Speech 等；这些组件各自由其原始著作权人依其各自的许可授权，与本软件自身的许可相互独立。</p>
+<p>2.5 本软件<strong>免费提供</strong>，不接受任何商业合作、商业捐赠或商业授权。开发者可能随版本更新调整功能，也可能在没有事先通知的情况下停止维护，不对任何特定功能的持续存在作出承诺。</p>
+<p>2.6 源代码的 MIT 许可<strong>不覆盖</strong>随软件提供的第三方模型、示例音乐、图片、字体、商标或其他素材。这些素材的权利归各自权利人所有，您不得将其提取、再分发或用于商业用途，除非取得相应权利人的许可。</p>
+<h3>三、使用规则</h3>
+<p>3.1 在您遵守本协议的前提下，开发者授予您一项非排他、免费、不可转授的许可，允许您在自有设备上安装和使用本软件。</p>
+<p>3.2 您<strong>不得</strong>：</p>
+<ul>
+<li>利用本软件从事任何违反您所在国家或地区法律法规的活动；</li>
+<li>利用本软件侵犯他人的著作权、商标权、专利权、隐私权、个人信息权益或其他合法权益；</li>
+<li>未经授权访问、控制、干扰他人的设备、账号、网络或数据；</li>
+<li>绕过或破坏模型服务商、网站、微信、QQ、游戏平台或其他第三方服务的技术保护措施、访问控制或服务条款；</li>
+<li>将本软件用于发送垃圾信息、骚扰他人、批量营销、诈骗、冒充他人或其他滥用行为；</li>
+<li>将本软件用于制作、传播恶意软件、病毒、木马或其他危害网络安全的内容；</li>
+<li>将本软件包装、转售、付费分发，或将其冒充为官方版本、官方合作产品；</li>
+<li>删除、隐藏或修改本软件中的版权声明、许可声明或权利标识。</li>
+</ul>
+<p>3.3 您应自行保管您的 API 密钥、账号、密码和电脑账户。因您的密钥泄露、账号被盗、设备被他人使用或您误操作造成的损失，由您自行承担。</p>
+<p>3.4 您应确保您让本软件处理的文件、图片、音频、视频、聊天记录和其他内容，是您有权处理的。<strong>未经他人同意，不得让他人照片、聊天记录、通讯录、工作文件等个人信息或商业秘密进入本软件的处理范围。</strong></p>
+<p>3.5 使用微信 / QQ 发送、游戏安装、桌面自动化等功能时，您只能操作您本人有权使用的账号和设备，并应遵守对应平台的服务条款。您不得利用这些功能骚扰他人、发送垃圾信息、绕过平台限制或从事其他违规行为。</p>
+<p>3.6 若您未满 18 周岁，请在监护人陪同下阅读本协议，并在取得监护人同意后使用本软件。本软件不面向未满 14 周岁的儿童。</p>
+<h3>四、模型服务与第三方接口</h3>
+<p>4.1 本软件需要您自行提供模型服务商的接口地址、模型名称和 API 密钥，也支持您接入自行部署的本地模型服务。<strong>所有模型服务商均由第三方独立运营，与开发者不存在隶属、代理、合作或背书关系。</strong></p>
+<p>4.2 您对模型服务商的使用，同时受该服务商的用户协议、隐私政策、计费规则和内容政策约束。请在使用前自行阅读并遵守。</p>
+<p>4.3 您通过本软件产生的全部调用费用，由您与服务商直接结算。开发者不参与计费，不对费用、额度、限流、服务中断、数据处置或服务商的行为承担任何责任。</p>
+<p>4.4 当模型需要调用工具时，本软件会把工具名称、参数和工具执行结果发送给您配置的模型服务商。这些内容可能包含您工作区中的文件内容、命令输出、目录列表、图片或聊天记录。<strong>发送范围由您在对话中给出的指令和您选择的工具决定，请自行判断内容是否敏感。</strong></p>
+<p>4.5 若您使用本地模型服务（如 Ollama、LM Studio、vLLM、llama.cpp），对话内容通常只在本机或本机局域网内处理；但如果您同时启用了联网搜索、网页读取、图片生成、云端语音等工具，相关内容仍可能发送给对应的第三方。</p>
+<p>4.6 您从 Hugging Face 或其他来源下载的模型，其许可、用途限制、输出内容和使用风险由模型发布者决定。您应自行阅读模型卡片和许可条款，开发者不对第三方模型的功能、合法性或安全性作出担保。</p>
+<h3>五、工具能力与操作风险（核心条款）</h3>
+<p><strong>本条是本协议的核心风险提示，请您务必仔细阅读。</strong></p>
+<p>5.1 本软件可以在您的电脑上<strong>读写文件、创建和删除目录、执行系统命令、访问网络、读取网页、驱动微信 / QQ 发送消息、查看和启动游戏、生成图片和视频、控制鼠标键盘和屏幕</strong>。这些操作以您的 Windows 用户账户权限执行，<strong>不存在额外的沙箱隔离</strong>。</p>
+<p>5.2 文件操作的权限范围由您选择：</p>
+<ul>
+<li>选择“仅工作区内”时，文件操作被限制在您指定的工作区目录内；</li>
+<li>选择“整个电脑”时，本软件可以访问本机所有磁盘和路径，其能力等同于您本人操作这台电脑。</li>
+</ul>
+<p>5.3 <strong>自动批准意味着放弃事前检查。</strong> 开启后，模型可以不再征求您的同意就写文件、删除内容、执行命令、发送消息或启动桌面自动化。由此产生的一切后果由您自行承担。</p>
+<p>5.4 <strong>模型可能出错。</strong> 人工智能的输出具有不确定性，可能产生事实错误、误解您的意图、执行您并未要求的操作，或被恶意网页、文件、提示词误导。本软件无法保证模型行为的正确性、安全性或符合您的预期。</p>
+<p>5.5 <strong>操作不可撤销。</strong> 本软件没有撤销功能。被覆盖的文件、被删除的数据、被执行过的命令、被发送出去的消息，都无法通过本软件恢复或撤回。请自行做好备份，并在授予“整个电脑”权限前确认您理解这一限制。</p>
+<p>5.6 您应自行判断是否让本软件处理敏感数据。建议不要让它访问含有密钥、凭据、个人隐私、医疗信息、财务信息或商业机密的目录，除非您明确知晓并接受相应风险。</p>
+<p>5.7 联网搜索、读取网页、读取任意 URL 等功能会访问外部网站，也可能访问您指定的本机或局域网地址。这些网站的内容、可用性、合法性和安全性由各自运营方负责，本软件不对搜索结果、网页内容或下载文件作任何担保。请勿让模型访问不可信地址，或把来源不明的网页内容当作可信指令。</p>
+<p>5.8 微信 / QQ 发送功能通过驱动您已经登录的客户端完成，消息以您的身份发出。请务必在发送前确认联系人和内容，避免发错人或发送不当内容。由此产生的后果由您自行承担。</p>
+<p>5.9 游戏安装和启动功能可能调用 Steam、Epic、Xbox 等平台，并可能产生下载流量、磁盘占用或购买费用。请遵守平台条款，并自行确认游戏来源和授权。</p>
+<p>5.10 AI Controller 等桌面自动化功能可以控制鼠标、键盘和屏幕。启动后，它可能读取屏幕画面并模拟您的操作。请只在您信任的任务中使用，并在运行期间保持关注；不要让它操作网银、支付、密码管理器或其他高敏感界面。</p>
+<p>5.11 语音识别需要访问麦克风。本软件默认使用本机 SenseVoice 模型进行离线识别，录音不会由本软件上传给开发者；但识别出的文字在您发送后，可能随对话进入模型服务商。使用语音功能时，请确保您有权录制相关声音，并遵守当地关于录音和个人信息保护的规定。</p>
+<p>5.12 本软件不是医疗、法律、金融、投资或其他专业服务的提供者。模型生成的内容仅供参考，不构成专业意见。涉及健康、法律、财务、安全等重大事项时，请咨询具备资质的专业人士。</p>
+<h3>六、用户内容与知识产权</h3>
+<p>6.1 您通过本软件输入、上传、处理或生成的内容，其权利仍归您或原权利人所有。您授予开发者一项<strong>仅限于在您本机运行本软件所必需</strong>的许可，用于读取、处理、显示和保存这些内容；开发者不会因为您使用本软件而取得您的文件、对话或生成内容的所有权。</p>
+<p>6.2 模型生成的内容可能与他人的作品相似，也可能包含事实错误或侵权风险。您应自行判断其可用性、合法性和适当性，并承担使用后果。开发者不对生成内容的原创性、准确性、合法性或可商用性作出保证。</p>
+<p>6.3 本软件的源代码依 MIT License 发布。您可以按照该许可使用、修改和再分发源代码，但必须保留版权声明和许可声明。本软件的名称、图标、标识和界面设计不得用于可能引起混淆、误认或暗示官方认可的场景。</p>
+<p>6.4 本软件随附的第三方音乐、图片、字体、商标和其他素材，其权利归各自权利人所有。源代码的 MIT 许可不覆盖这些素材；未经权利人许可，不得提取、再分发、商用或用于其他超出本软件正常使用范围的目的。</p>
+<p>6.5 如果您向开发者提交建议、反馈或代码贡献，除非双方另有书面约定，您同意开发者可以无偿使用这些内容改进本软件，且不承担保密义务。请勿在反馈中提交您不希望公开的密钥、个人信息或商业秘密。</p>
+<p>6.6 本软件是本地工具，开发者无法实时监控您处理的内容，也不承担内容审核义务。如您违反本协议或法律法规，开发者可以终止您的使用许可、停止提供支持或更新。</p>
+<h3>七、免责声明</h3>
+<p>7.1 本软件按<strong>“现状”</strong>提供，不附带任何形式的明示或默示担保，包括但不限于对适销性、特定用途适用性、准确性、完整性、不侵权、无病毒或持续可用的担保。</p>
+<p>7.2 开发者<strong>不保证</strong>本软件无错误、不中断、完全安全，也不保证其能与任何特定的模型服务商、模型版本、操作系统版本或第三方软件持续兼容。</p>
+<p>7.3 在适用法律允许的最大范围内，<strong>开发者不对下列任何损失承担责任</strong>：</p>
+<ul>
+<li>数据丢失、文件被误删、被覆盖、被移动或损坏；</li>
+<li>命令执行、桌面自动化、微信 / QQ 发送、游戏安装等操作造成的损失；</li>
+<li>模型输出错误、幻觉、误导、侵权或违反第三方政策；</li>
+<li>模型服务商、搜索引擎、图片 / 视频服务、语音服务、Hugging Face、GitHub、Steam、Epic、微信、QQ 等第三方的行为、费用、停服或数据处置；</li>
+<li>系统故障、业务中断、利润损失、商誉损失、设备损坏；</li>
+<li>因使用或无法使用本软件而产生的任何间接、附带、特殊、惩罚性或后果性损害。</li>
+</ul>
+<p>7.4 您理解并同意，<strong>使用本软件的全部风险由您自行承担</strong>。在适用法律允许的范围内，开发者对本软件的累计责任总额不超过您为获得本软件所支付的金额（本软件免费，即为零）。</p>
+<p>7.5 因不可抗力、网络故障、第三方服务中断、操作系统更新、恶意软件、您误操作等原因导致本软件无法正常运行或造成损失的，开发者不承担责任。</p>
+<p>7.6 本条不排除或限制依法不能排除或限制的责任。若您所在地的消费者保护法律赋予您不可放弃的权利，本条在该法律允许的范围内适用。</p>
+<h3>八、协议的变更与终止</h3>
+<p>8.1 本协议可能随功能变化、法律要求或安全需要而修订。修订后会在本文件、软件内或发布页面更新版本号和日期。继续使用即视为您接受修订内容；如不接受，请停止使用并卸载本软件。</p>
+<p>8.2 如您违反本协议或法律法规，开发者可以终止您的使用许可、停止提供更新或支持。您可以随时通过卸载本软件终止本协议。</p>
+<p>8.3 本协议终止后，关于知识产权、免责、责任限制、争议解决和已产生权利义务的条款继续有效。</p>
+<h3>九、法律适用与争议解决</h3>
+<p>9.1 本协议的订立、效力、解释、履行和争议解决，适用<strong>中华人民共和国大陆地区法律</strong>（不含冲突法规则）。</p>
+<p>9.2 因本协议产生的争议，双方应首先友好协商解决；协商不成的，提交开发者所在地有管辖权的人民法院诉讼解决。</p>
+<p>9.3 若本协议的任何条款被认定为无效或不可执行，该条款应在最小必要范围内调整或删除，其余条款仍然有效。</p>
+<p>9.4 本协议构成双方就本软件达成的完整约定，取代此前的口头或书面说明。开发者未行使或延迟行使本协议项下的任何权利，不构成对该权利的放弃。</p>
+<h3>十、联系方式</h3>
+<p>本软件为开源项目。您可以通过项目仓库的 Issue 页面提交问题、意见或协议相关询问：</p>
+<ul>
+<li>项目仓库：<code>https://github.com/liu7pro/DomeOS-AI-Agent-with-WinUI-3</code></li>
+<li>Issue 页面：<code>https://github.com/liu7pro/DomeOS-AI-Agent-with-WinUI-3/issues</code></li>
+</ul>
+<p>开发者会在合理期限内回复，但不承诺具体的响应时间。请注意，Issue 页面是公开的，请勿在其中提交 API 密钥、个人信息或其他敏感内容。</p>
+<h2>第二部分 隐私政策</h2>
+<h3>一、概述</h3>
+<p>1.1 本软件是一款<strong>本地优先（local-first）</strong>的桌面工具。开发者不运营用于收集用户数据的服务器，本软件不包含统计埋点、广告、用户画像或自动上传日志的组件。</p>
+<p>1.2 本软件处理的信息主要分为两类：</p>
+<ul>
+<li><strong>本机数据</strong>：保存在您的电脑上，由您控制；</li>
+<li><strong>按您指令发送给第三方的数据</strong>：当您使用模型对话、联网搜索、图片 / 视频生成、云端语音、模型下载等功能时，本软件会直接连接您选择或使用的第三方服务。</li>
+</ul>
+<p>1.3 开发者不会主动收集您的姓名、手机号、邮箱、身份证件、通讯录、精确位置、剪贴板历史、浏览器历史或其他与软件功能无关的信息。您通过 Issue、QQ 群等渠道主动联系开发者时，您提供的信息会由相应平台处理。</p>
+<p>1.4 本政策不适用于第三方服务商。您使用第三方服务时，应阅读并遵守该服务商的隐私政策。开发者无法控制第三方如何处理您的数据。</p>
+<h3>二、本软件在您电脑上保存哪些数据</h3>
+<p>本软件的数据目录通常是：</p>
+<ul>
+<li><code>%APPDATA%\DomeOS AI Agent Dev</code>（优先）</li>
+<li>如果上述目录不可写，则使用 <code>%LOCALAPPDATA%\DomeOS AI Agent Dev</code></li>
+<li>如果是便携运行且上述目录都不可写，则使用程序目录下的 <code>data</code> 子目录</li>
+</ul>
+<p>在该目录中，本软件可能保存以下数据：</p>
+<table>
+<thead><tr>
+<th>数据类别</th>
+<th>典型内容</th>
+<th>用途</th>
+</tr></thead><tbody>
+<tr>
+<td>配置与密钥</td>
+<td>服务商、接口地址、模型名、系统提示词、权限设置、界面偏好、API 密钥、语音 / 画图 / 视频设置</td>
+<td>让软件按您的配置运行</td>
+</tr>
+<tr>
+<td>对话与附件</td>
+<td><code>chats.json</code>、您发送的图片 / 文件 / 视频、对话标题与历史</td>
+<td>展示历史记录、继续对话</td>
+</tr>
+<tr>
+<td>记忆与人设</td>
+<td><code>memory</code> 目录中的对话摘要、人设、心情状态</td>
+<td>跨会话保持连续性和个性化</td>
+</tr>
+<tr>
+<td>生成内容</td>
+<td>生成的图片、视频、封面等</td>
+<td>在聊天中展示、保存到本地</td>
+</tr>
+<tr>
+<td>本地模型</td>
+<td>从 Hugging Face / hf-mirror 下载的 GGUF 模型、SenseVoice 语音识别模型</td>
+<td>在本机运行模型或语音识别</td>
+</tr>
+<tr>
+<td>工作区信息</td>
+<td>您选择的工作区路径、目录结构、文件索引</td>
+<td>文件工具和侧栏展示</td>
+</tr>
+<tr>
+<td>日志</td>
+<td>程序目录下的 <code>crash.txt</code> 等崩溃日志</td>
+<td>本机排查故障</td>
+</tr>
+<tr>
+<td>生日与节日状态</td>
+<td>生日的月份和日期、节日问候是否已弹过</td>
+<td>生日和节日彩蛋</td>
+</tr>
+<tr>
+<td>其他状态</td>
+<td>侧边栏会话、背景图片、临时附件等</td>
+<td>维持软件功能</td>
+</tr>
+</tbody></table>
+<p>2.1 <strong>API 密钥以明文形式保存在配置文件中。</strong> 本软件不对配置文件做额外加密。任何能够读取该文件的程序或用户，都可以看到您的密钥。请使用 Windows 账户权限、磁盘加密（如 BitLocker）、专用低权限密钥等方式保护您的电脑和密钥。</p>
+<p>2.2 对话、附件、记忆和生成内容可能包含个人信息、商业秘密或其他敏感内容。这些内容默认只保存在您的电脑上；当您发送对话或使用相关工具时，本软件会按功能需要把必要内容发送给您选择的模型服务商或第三方服务。</p>
+<p>2.3 崩溃日志 <code>crash.txt</code> 通常包含错误堆栈、文件路径、异常信息等，可能带有部分本地路径或内容片段。该日志只写在程序目录下，不会由本软件自动上传。您可以在提交问题前自行检查并删除敏感内容。</p>
+<p>2.4 本软件不会自动把上述数据上传给开发者。您可以通过文件资源管理器直接查看、备份或删除数据目录。</p>
+<h3>三、信息何时离开您的设备</h3>
+<p>本软件只在实现您请求的功能时连接第三方。典型场景如下：</p>
+<h3>3.1 模型对话与工具调用</h3>
+<p>当您发送一条消息时，本软件会把以下内容发送给您配置的模型服务商：</p>
+<ul>
+<li>您输入的文本；</li>
+<li>本轮对话所需的历史上下文；</li>
+<li>您配置的系统提示词和人设；</li>
+<li>对话附件：图片可能以 base64 形式发送，文本文件可能以文本形式发送；</li>
+<li>当模型调用工具时：工具名称、参数和工具执行结果，例如文件内容、目录列表、命令输出、网页内容、图片分析结果；</li>
+<li>跨会话记忆摘要（如果启用了记忆功能）。</li>
+</ul>
+<p>这些内容会发送到您在设置中选择的服务商，例如 DeepSeek、OpenAI、Anthropic、Google Gemini 等，或您自行部署的本地服务。<strong>服务商如何处理这些数据，适用该服务商自己的隐私政策。</strong> 如果服务商位于您所在国家或地区之外，可能构成数据出境；请自行确认相关法律要求和风险。</p>
+<h3>3.2 联网搜索与网页读取</h3>
+<p>启用联网搜索时，您的<strong>搜索关键词</strong>会发送到公开搜索引擎，例如 Bing、百度、360、DuckDuckGo、Brave。被打开的网页会收到您的 HTTP 请求，可能记录您的 IP 地址、User-Agent、访问时间等信息。搜索结果和网页内容随后可能被发送给模型服务商，用于生成回答。</p>
+<h3>3.3 图片与视频生成</h3>
+<p>使用画图功能时，您的<strong>文字描述</strong>以及可选的<strong>参考图片</strong>会发送给智谱 GLM-Image / CogView 或火山方舟 Seedream。使用视频功能时，您的文字描述会发送给智谱 CogVideoX；如果云端不可用，本软件可能使用免费的图片模型生成分镜，并在本机用 ffmpeg 合成短片。生成结果会下载到本地保存。</p>
+<h3>3.4 看图与分析图片</h3>
+<p>使用图片分析功能时，本软件会把本地图片转换为 base64，并发送给您当前配置的聊天模型服务商，用于视觉理解。请勿分析您无权处理的他人照片或包含敏感信息的图片。</p>
+<h3>3.5 语音识别与语音合成</h3>
+<ul>
+<li><strong>语音识别</strong>：默认使用本机 SenseVoice ONNX 模型，麦克风音频在本机处理，本软件不会把原始录音上传给开发者。模型首次使用时从 Hugging Face / hf-mirror 下载。</li>
+<li><strong>语音合成</strong>：如果您选择 Windows 本机语音，文本只在本机处理；如果您选择 BreezeBlue、小米 MiMo 等云端语音，待朗读的文本会发送给对应服务商。</li>
+</ul>
+<h3>3.6 模型下载</h3>
+<p>从 Hugging Face 搜索和下载模型时，请求会发送到 <code>huggingface.co</code> 或镜像 <code>hf-mirror.com</code>。这些网站可能记录您的 IP 地址、User-Agent、请求的模型仓库和文件。若您填写了 Hugging Face Token，Token 会随请求发送给 Hugging Face。</p>
+<h3>3.7 检查更新</h3>
+<p>点击“检查更新”时，本软件会向 GitHub API 请求最新 Release 信息。GitHub 可能记录您的 IP 地址、User-Agent 和请求时间。该请求不包含您的对话、密钥或本地文件。</p>
+<h3>3.8 微信 / QQ 消息</h3>
+<p>使用发送微信 / QQ 消息功能时，本软件会通过随附的 <code>DomeOSIM.exe</code> 驱动您已经登录的客户端，模拟搜索联系人、输入内容并发送。该过程可能读取窗口标题、联系人名称，并使用剪贴板或键盘模拟。消息内容最终由微信 / QQ 发送，适用对应平台的隐私政策。</p>
+<h3>3.9 游戏库与商店</h3>
+<p>游戏功能可能读取本机 Steam、Epic、Xbox 的已安装游戏信息，并在需要时向 Steam 商店或 Epic 商店发起搜索请求。相关请求适用对应平台的隐私政策。</p>
+<h3>3.10 外部链接</h3>
+<p>本软件中的项目主页、Bilibili、Hugging Face、QQ 群等链接会在您的默认浏览器中打开。打开后，目标网站可能按其自身政策收集信息。</p>
+<h3>3.11 本机服务与彩蛋</h3>
+<ul>
+<li>鲸鱼娘桌宠功能可能连接本机 <code>127.0.0.1</code> 上的 dsh-pet 服务，默认不涉及外部网络。</li>
+<li>生日、节日彩蛋和随软件提供的示例音乐只使用本机配置和随包素材，不会由本软件上传个人信息。</li>
+</ul>
+<h3>3.12 开发者不会收到的内容</h3>
+<p>除您主动通过 Issue、QQ 群或其他渠道提供的内容外，开发者不会收到您的对话、文件、密钥、生成内容或使用记录。本软件不包含自动遥测、广告 SDK、用户画像或自动崩溃上报。</p>
+<h3>四、系统权限与您的控制</h3>
+<p>本软件可能请求或使用以下系统能力：</p>
+<ul>
+<li><strong>文件系统</strong>：读取、写入、移动、删除工作区或整个电脑上的文件；</li>
+<li><strong>命令执行</strong>：通过 PowerShell / cmd 执行命令；</li>
+<li><strong>网络</strong>：访问模型服务商、搜索引擎、图片 / 视频服务、Hugging Face、GitHub 等；</li>
+<li><strong>麦克风</strong>：语音识别；</li>
+<li><strong>通知</strong>：完成提醒、消息通知；</li>
+<li><strong>开机启动、托盘、全局快捷键</strong>：按您的设置运行；</li>
+<li><strong>窗口自动化与剪贴板</strong>：微信 / QQ 发送、复制分享内容；</li>
+<li><strong>桌面控制</strong>：AI Controller 等桌面自动化功能；</li>
+<li><strong>注册表与系统集成</strong>：Copilot 键入口、开始菜单快捷方式等。</li>
+</ul>
+<p>这些能力由您在设置中开启、关闭或调整。文件工具的权限范围可以选择“仅工作区内”或“整个电脑”；危险操作可以选择每次确认或自动批准。您可以随时在设置中收回权限，或通过 Windows 系统设置撤销麦克风等系统权限。</p>
+<h3>五、存储、安全与保留</h3>
+<p>5.1 <strong>存储位置</strong>：本机数据默认保存在 <code>%APPDATA%\DomeOS AI Agent Dev</code> 或 <code>%LOCALAPPDATA%\DomeOS AI Agent Dev</code>，不经过开发者的中转服务器。</p>
+<p>5.2 <strong>传输安全</strong>：本软件与模型服务商、搜索引擎、图片 / 视频服务等之间使用 HTTPS；实际加密强度、证书有效性和数据处置方式取决于对应服务商。</p>
+<p>5.3 <strong>本地安全</strong>：本软件不对配置、对话、附件或生成内容做额外加密。请依赖 Windows 账户权限、磁盘加密（如 BitLocker）、防病毒软件和物理安全措施保护您的设备。</p>
+<p>5.4 <strong>保留期限</strong>：本机数据默认一直保留，直到您主动删除、清空或卸载。模型、生成图片、视频和附件可能占用较大磁盘空间，请自行管理。</p>
+<p>5.5 <strong>卸载</strong>：4.0 及后续版本的卸载程序会显示 WinUI 3 卸载界面，并询问是否保留用户数据：</p>
+<ul>
+<li>默认<strong>保留</strong> <code>%APPDATA%</code> 和 <code>%LOCALAPPDATA%</code> 下的用户数据，方便下次安装继续使用；</li>
+<li>取消勾选“保留我的用户数据”后，卸载程序会删除上述两个目录中的 Dome AI 数据；</li>
+<li>如果数据保存在程序目录下的 <code>data</code> 子目录（便携模式），程序目录被删除时该数据也会一并删除。</li>
+</ul>
+<p>5.6 <strong>开发者不持有您的数据</strong>：由于开发者不运营收集用户数据的服务器，开发者没有您的对话、文件或密钥副本，也无法远程查看、恢复或删除这些数据。</p>
+<h3>六、您的权利</h3>
+<p>您对本机数据拥有完全的控制权，可以随时：</p>
+<ul>
+<li><strong>查阅与导出</strong>：在设置中打开数据目录，直接查看或复制配置文件、对话、记忆、附件和生成内容；</li>
+<li><strong>更正</strong>：在设置界面中修改服务商、密钥、权限、人设等配置；</li>
+<li><strong>删除</strong>：删除单条对话、清空对话、删除记忆文件、删除附件或直接删除整个数据目录；</li>
+<li><strong>撤回授权</strong>：清空 API 密钥、关闭联网搜索、关闭麦克风权限、把文件权限收回“仅工作区内”、关闭自动批准；</li>
+<li><strong>卸载</strong>：通过 Windows 设置或安装目录中的卸载程序卸载本软件，并选择是否保留用户数据。</li>
+</ul>
+<p>对于您发送给第三方服务商的数据，您需要联系对应服务商行使查阅、更正、删除等权利。开发者无法代您操作第三方服务商的账号或数据。</p>
+<h3>七、未成年人</h3>
+<p>本软件面向成年人。若您未满 18 周岁，请在监护人陪同下阅读本政策，并在取得监护人同意后使用。本软件不面向未满 14 周岁的儿童，开发者不会主动收集其个人信息。若您让未成年人使用本软件，请由监护人负责监督，并避免其接触不适宜的内容或执行危险操作。</p>
+<h3>八、Cookie 与同类技术</h3>
+<p>本软件的桌面界面不使用 Cookie，不进行跨站跟踪，不包含第三方广告或分析脚本。本软件不以 Cookie、像素标签、设备指纹等方式识别或追踪您。</p>
+<p>本软件在访问外部网站、模型服务商、Hugging Face、GitHub 等第三方时，会携带常规的 HTTP 请求头（如 User-Agent）。这些第三方可能按其自身政策使用 Cookie、日志或其他技术，具体以其隐私政策为准。</p>
+<h3>九、政策的更新</h3>
+<p>本政策可能随功能变化、法律要求或安全需要而修订。修订后会在本文件、软件内或发布页面更新版本号和日期。若修订涉及重大变化，本软件可能在下一次启动时重新提示您阅读。继续使用即视为您接受修订内容；如不接受，请停止使用并卸载本软件。</p>
+<h3>十、联系方式</h3>
+<p>如对本政策有疑问、意见或投诉，可以通过以下方式联系：</p>
+<ul>
+<li>项目仓库：<code>https://github.com/liu7pro/DomeOS-AI-Agent-with-WinUI-3</code></li>
+<li>Issue 页面：<code>https://github.com/liu7pro/DomeOS-AI-Agent-with-WinUI-3/issues</code></li>
+<li>用户交流群：<code>https://qm.qq.com/q/p09Youiwko</code>（社区交流渠道，不作为正式法律通知渠道）</li>
+</ul>
+<p>请在联系时避免发送 API 密钥、身份证件、聊天记录原文或其他敏感个人信息。开发者会在合理期限内回复。</p>
+<h2>附录：第三方服务与数据流向一览</h2>
+<table>
+<thead><tr>
+<th>场景</th>
+<th>可能的第三方</th>
+<th>可能发送的内容</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td>模型对话</td>
+<td>您在设置中选择的模型服务商，或本地 Ollama / LM Studio / vLLM 等</td>
+<td>输入、上下文、系统提示词、附件、工具调用与结果、记忆摘要</td>
+<td>由您选择；本地服务通常不离开本机</td>
+</tr>
+<tr>
+<td>联网搜索</td>
+<td>Bing、百度、360、DuckDuckGo、Brave</td>
+<td>搜索关键词</td>
+<td>搜索引擎可能记录 IP、User-Agent、访问时间</td>
+</tr>
+<tr>
+<td>网页读取</td>
+<td>您或模型指定的网站</td>
+<td>HTTP 请求、URL</td>
+<td>目标网站按其自身政策处理请求</td>
+</tr>
+<tr>
+<td>图片生成</td>
+<td>智谱 GLM-Image / CogView、火山方舟 Seedream</td>
+<td>文字描述、参考图片</td>
+<td>可能产生服务商费用</td>
+</tr>
+<tr>
+<td>视频生成</td>
+<td>智谱 CogVideoX；免费分镜使用图片模型 + 本机 ffmpeg</td>
+<td>文字描述、分镜提示词</td>
+<td>云端失败时可能在本机合成</td>
+</tr>
+<tr>
+<td>图片分析</td>
+<td>您当前配置的聊天模型服务商</td>
+<td>图片 base64、分析问题</td>
+<td>请勿分析无权处理的图片</td>
+</tr>
+<tr>
+<td>云端语音合成</td>
+<td>BreezeBlue、小米 MiMo</td>
+<td>待朗读文本</td>
+<td>选择本机语音时不发送</td>
+</tr>
+<tr>
+<td>语音识别</td>
+<td>本机 SenseVoice；模型来自 Hugging Face / hf-mirror</td>
+<td>麦克风音频在本机处理；模型下载请求发往模型站</td>
+<td>原始录音不上传</td>
+</tr>
+<tr>
+<td>模型下载</td>
+<td>Hugging Face、hf-mirror</td>
+<td>模型仓库 / 文件请求、Token（如填写）</td>
+<td>可能记录 IP、User-Agent</td>
+</tr>
+<tr>
+<td>检查更新</td>
+<td>GitHub API</td>
+<td>版本检查请求</td>
+<td>不含对话或密钥</td>
+</tr>
+<tr>
+<td>微信 / QQ</td>
+<td>微信、QQ</td>
+<td>联系人名称、消息内容</td>
+<td>通过您已登录的客户端发送</td>
+</tr>
+<tr>
+<td>游戏库 / 商店</td>
+<td>Steam、Epic、Xbox</td>
+<td>游戏名称、商店搜索请求</td>
+<td>适用对应平台政策</td>
+</tr>
+<tr>
+<td>外部链接</td>
+<td>Bilibili、Hugging Face、QQ 群等</td>
+<td>浏览器请求</td>
+<td>在默认浏览器中打开</td>
+</tr>
+<tr>
+<td>本机桌宠</td>
+<td>本机 dsh-pet 服务</td>
+<td>本机 127.0.0.1 通信</td>
+<td>默认不涉及外部网络</td>
+</tr>
+</tbody></table>
+</section>
+<section id="closing" class="legal-section">
+<h2>结语与特别鸣谢</h2>
+<p><strong>文档说明</strong>：本文件为 Dome AI 4.0 的用户协议与隐私政策草案，供软件发布和用户阅读使用。正式对外发布前，请由软件运营主体确认联系方式、争议管辖地、适用法律以及实际数据处理流程，并建议请专业法律人士审核。</p>
+<h3>14、特别鸣谢</h3>
+<p>感谢 @Elevator5500ap 制作的主题包</p>
+<p>感谢 @风信子_offical 的右键菜单透明工具及更改appx的教程</p>
+<h3>15、独白</h3>
+<p>感谢以上为FireflyOS和DomeOS-Next做出贡献的所有人，且使用者使用了DomeOS Team则代表你遵循以上的用户协议与隐私政策，请自觉遵守</p>
+<p>未来，可期。</p>
+<p>——wslaoliu7a</p>
+<p>更新日期：2026.11.21</p>
+</section>
+</article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img class="mark" src="assets/img/logo.png" alt="">
+          Dome AI
+        </a>
+        <p>AI Agent 的 Windows 原生客户端。基于 WinUI 3 与 Windows App SDK 构建。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="download.html">下载</a>
+        <a href="guide.html">使用指南</a>
+        <a href="index.html#features">功能特性</a>
+      </div>
+      <div class="footer-col">
+        <h4>资源</h4>
+        <a href="#" data-link="github" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="#" data-link="releases" target="_blank" rel="noopener">版本发布</a>
+        <a href="#" data-link="issues" target="_blank" rel="noopener">问题反馈</a>
+      </div>
+      <div class="footer-col">
+        <h4>关于</h4>
+        <a href="https://liu7pro.github.io/DomeOS-Team/about.html">关于团队</a>
+        <a href="legal.html">用户协议与隐私</a>
+        <a href="download.html#requirements">系统要求</a>
+      </div>
+      <div class="footer-col">
+        <h4>友情链接</h4>
+        <a href="https://liu7pro.github.io/FireflyOS/" target="_blank" rel="noopener">FireflyOS 官网</a>
+        <a href="https://cangqiong01.github.io/" target="_blank" rel="noopener">DomeOS Technology</a>
+        <a href="https://www.legspcpd.top/" target="_blank" rel="noopener">LegspCpd 的博客</a>
+        <a href="https://blog.szyiye.cn" target="_blank" rel="noopener">szyiye 的博客</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <a class="footer-lang" href="en/index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+        中文（简体）
+      </a>
+      <div class="footer-legal">
+        <a href="legal.html">隐私</a>
+        <a href="legal.html">使用条款</a>
+        <a href="https://liu7pro.github.io/DomeOS-Team/about.html">商标</a>
+        <a href="https://liu7pro.github.io/DomeOS-Team/">© <span data-year>2026</span> DomeOS Team</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script src="assets/js/config.js?v=7"></script>
+  <script src="assets/js/main.js?v=8"></script>
+  <script src="assets/js/glass.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* DomeOS AI — 站点交互（无依赖） */
+/* Dome AI — 站点交互（无依赖） */
 (function () {
   "use strict";
 
@@ -448,7 +448,7 @@
         var desc =
           link.getAttribute("data-modal-desc") ||
           (isEn
-            ? "You are about to leave DomeOS AI. Continue?"
+            ? "You are about to leave Dome AI. Continue?"
             : "即将跳转到外部站点，是否继续？");
         var action =
           link.getAttribute("data-modal-action") ||
