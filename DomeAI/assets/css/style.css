@@ -2606,14 +2606,19 @@ body.modal-open {
   .nav-links {
     position: fixed;
     inset: var(--header-h) 0 auto;
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     flex-direction: column;
     align-items: stretch;
     gap: 2px;
     margin: 0;
     padding: 10px 20px 16px;
     border-bottom: 1px solid var(--border);
-    background: rgba(10, 11, 15, 0.97);
-    backdrop-filter: blur(18px);
+    background: rgba(10, 11, 15, 0.88);
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    backdrop-filter: blur(24px) saturate(175%);
     opacity: 0;
     transform: translateY(-6px);
     pointer-events: none;
@@ -2621,7 +2626,7 @@ body.modal-open {
   }
 
   [data-theme="light"] .nav-links {
-    background: rgba(247, 248, 250, 0.98);
+    background: rgba(247, 248, 250, 0.88);
   }
 
   .nav-links.open {
