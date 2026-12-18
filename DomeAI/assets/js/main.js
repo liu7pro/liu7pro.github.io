@@ -116,21 +116,80 @@
       });
     }
 
+    // 把 Release body 的 Markdown 渲染成分组的更新说明
+    function inlineMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    }
+
+    function renderReleaseNotes(md) {
+      var groups = [];
+      var current = null;
+
+      md.split(/\r?\n/).forEach(function (raw) {
+        var line = raw.replace(/\s+$/, "");
+        if (!line.trim()) return;
+
+        // ### 小标题 → 开启一个新分组
+        var heading = line.match(/^#{1,6}\s+(.*)$/);
+        if (heading) {
+          current = { title: heading[1].trim(), items: [] };
+          groups.push(current);
+          return;
+        }
+
+        // 列表项：按缩进判断层级
+        var bullet = line.match(/^(\s*)[-*•]\s+(.*)$/);
+        if (bullet) {
+          var depth = Math.floor(bullet[1].replace(/\t/g, "  ").length / 2);
+          var text = bullet[2].trim();
+          if (!text) return;
+          if (!current) {
+            current = { title: "", items: [] };
+            groups.push(current);
+          }
+          current.items.push({ depth: depth, text: text });
+          return;
+        }
+
+        // 其它内容并入上一条
+        if (current && current.items.length) {
+          var last = current.items[current.items.length - 1];
+          last.text += " " + line.trim();
+        }
+      });
+
+      return groups
+        .filter(function (g) {
+          return g.title || g.items.length;
+        })
+        .map(function (g) {
+          var head = g.title
+            ? '<h4 class="rn-group">' + inlineMarkdown(g.title) + "</h4>"
+            : "";
+          var items = g.items
+            .map(function (it) {
+              return (
+                '<li class="rn-item' +
+                (it.depth ? " rn-sub" : "") +
+                '">' +
+                inlineMarkdown(it.text) +
+                "</li>"
+              );
+            })
+            .join("");
+          return head + (items ? '<ul class="rn-list">' + items + "</ul>" : "");
+        })
+        .join("");
+    }
+
     var notes = document.querySelector("[data-release-notes]");
     if (notes && rel.body) {
-      var items = rel.body
-        .split(/\r?\n/)
-        .map(function (line) {
-          return line.replace(/^[•\-*]\s*/, "").trim();
-        })
-        .filter(Boolean);
-      if (items.length) {
-        notes.innerHTML = items
-          .map(function (line) {
-            return "<li>" + escapeHtml(line) + "</li>";
-          })
-          .join("");
-      }
+      var html = renderReleaseNotes(rel.body);
+      if (html) notes.innerHTML = html;
     }
 
     window.domeosRelease = rel;
