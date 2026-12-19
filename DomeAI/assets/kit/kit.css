@@ -547,6 +547,18 @@ html.kit-cursor-ready [role="button"] {
   cursor: revert !important;
 }
 
+/* ---------- 禁用标题逐字/模糊文字动效（防止渐变大字在入场时显示为模糊色块） ---------- */
+html.text-motion-ready main .text-motion {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+html.text-motion-ready main .text-heading-motion .motion-char {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 /* ---------- 入场动效（渐进增强，使用独立 translate 属性，不覆盖各站 3D 变换） ---------- */
 .kit-rise {
   opacity: 0;
