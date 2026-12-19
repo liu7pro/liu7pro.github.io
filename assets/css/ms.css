@@ -1018,7 +1018,7 @@ html[data-theme="dark"] .art-team {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 940px) {
   .nav-links,
   .nav-cta {
     display: none;
@@ -1027,7 +1027,9 @@ html[data-theme="dark"] .art-team {
   .menu-btn {
     display: grid;
   }
+}
 
+@media (max-width: 900px) {
   .slide,
   .slide.on {
     grid-template-columns: minmax(0, 1fr);
