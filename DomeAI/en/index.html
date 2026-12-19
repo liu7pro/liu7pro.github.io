@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="../assets/css/nav.css?v=2">
   <link rel="stylesheet" href="../assets/css/footer.css">
   <link rel="stylesheet" href="../assets/css/glass-finish.css?v=4">
-  <link rel="stylesheet" href="../assets/css/refine.css?v=1">
+  <link rel="stylesheet" href="../assets/css/refine.css?v=2">
 <script src="../assets/js/language-switch.js?v=1" data-site-root="/DomeAI/"></script>
 </head>
 <body class="home">
@@ -103,13 +103,16 @@
 
   <main>
     <section class="hero-m">
+      <div class="hero-aura" aria-hidden="true"></div>
+
       <div class="inner">
-        <div class="hero-icon">
-          <span class="hero-ring" aria-hidden="true"></span>
-          <div class="hero-icon-inner">
-            <img src="../assets/img/logo.png" alt="Dome AI icon">
-          </div>
-        </div>
+        <a class="hero-pill" href="#" data-link="releases" target="_blank" rel="noopener">
+          <span class="hero-pill-dot" aria-hidden="true"></span>
+          <span class="hero-pill-ver" data-version>v4.0</span>
+          <span class="hero-pill-sep" aria-hidden="true"></span>
+          <span class="hero-pill-code" data-codename>DateofBirth</span>
+          <svg class="hero-pill-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
 
         <h1>Dome AI</h1>
         <p class="sub">A native AI assistant for Windows</p>
@@ -131,6 +134,43 @@
           <span>WinUI 3</span>
           <span>.NET 9</span>
           <span>Windows 10 / 11</span>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="m-shot reveal">
+          <div class="shot-bar">
+            <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="shot-title">Dome AI</span>
+            <span class="shot-controls" aria-hidden="true"><i></i><i></i><i class="x"></i></span>
+          </div>
+          <div class="shot-body">
+            <aside class="shot-side">
+              <div class="shot-search">Search sessions</div>
+              <div class="shot-item active">Turn the weekly report into notes</div>
+              <div class="shot-item">Explain this PowerShell snippet</div>
+              <div class="shot-item">Find the meeting conclusion</div>
+              <div class="shot-item">Refactor the login flow</div>
+            </aside>
+            <div class="shot-main">
+              <div class="shot-msg user">
+                <span class="shot-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.2-3.6 3.7-5.3 6.5-5.3s5.3 1.7 6.5 5.3"/></svg></span>
+                <p>Turn this weekly report into key points, then draft next week's plan.</p>
+              </div>
+              <div class="shot-msg">
+                <span class="shot-avatar"><img src="../assets/img/logo.png" alt=""></span>
+                <div class="shot-reply">
+                  <span class="shot-tool">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg>
+                    Read file · weekly-report.docx
+                    <i aria-hidden="true"></i>
+                  </span>
+                  <p>Read <b>weekly-report.docx</b>, 3 work items.<br><b>This week</b><br>· Refactored the login flow; error rate down to 0.4%<br>· UI review complete; 3 interaction issues left</p>
+                </div>
+              </div>
+              <div class="shot-composer">Ask DomeOS, or use the global shortcut…</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -217,6 +257,29 @@
             </div>
           </div>
         </div>
+
+        <dl class="m-stats">
+          <div>
+            <dt>Cold start</dt>
+            <dd><span class="m-stat-num">Double</span><span class="m-stat-unit">click</span></dd>
+            <p>No splash screen — the window is just ready.</p>
+          </div>
+          <div>
+            <dt>Idle footprint</dt>
+            <dd><span class="m-stat-num">Dozens</span><span class="m-stat-unit">of MB</span></dd>
+            <p>Stays in the tray, out of the foreground.</p>
+          </div>
+          <div>
+            <dt>UI layer</dt>
+            <dd><span class="m-stat-num">WinUI</span><span class="m-stat-unit">3</span></dd>
+            <p>Native XAML, not a wrapped browser.</p>
+          </div>
+          <div>
+            <dt>Runtime</dt>
+            <dd><span class="m-stat-num">.NET</span><span class="m-stat-unit">9</span></dd>
+            <p>Built on the Windows App SDK pipeline.</p>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -224,34 +287,68 @@
       <div class="inner">
         <div class="m-head">
           <span class="eyebrow">Interface</span>
-          <h2>Interface</h2>
+          <h2>Interface details</h2>
           <p>Native title bar, Mica materials and system-consistent interactions.</p>
         </div>
-        <div class="m-shot reveal">
-          <div class="shot-bar">
-            <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="shot-title">Dome AI</span>
-            <span class="shot-controls" aria-hidden="true"><i></i><i></i><i class="x"></i></span>
-          </div>
-          <div class="shot-body">
-            <aside class="shot-side">
-              <div class="shot-search">Search sessions</div>
-              <div class="shot-item active">Turn the weekly report into notes</div>
-              <div class="shot-item">Explain this PowerShell snippet</div>
-              <div class="shot-item">Find the meeting conclusion</div>
-            </aside>
-            <div class="shot-main">
-              <div class="shot-msg user">
-                <span class="shot-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.2-3.6 3.7-5.3 6.5-5.3s5.3 1.7 6.5 5.3"/></svg></span>
-                <p>Turn this weekly report into key points, then draft next week's plan.</p>
+        <div class="m-vig">
+          <article class="m-vig-card">
+            <div class="m-vig-art" aria-hidden="true">
+              <div class="vig-tool">
+                <span class="vig-tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg></span>
+                <span class="vig-tool-name">Read file</span>
+                <span class="vig-tool-arg">weekly-report.docx</span>
+                <span class="vig-tool-state">Done</span>
               </div>
-              <div class="shot-msg">
-                <span class="shot-avatar"><img src="../assets/img/logo.png" alt=""></span>
-                <p>Read <b>weekly-report.docx</b>, 3 work items.<br><b>This week</b><br>· Refactored the login flow; error rate down to 0.4%<br>· UI review complete; 3 interaction issues left</p>
+              <div class="vig-tool">
+                <span class="vig-tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l5 5-5 5M12 17h7"/></svg></span>
+                <span class="vig-tool-name">Run command</span>
+                <span class="vig-tool-arg">git log --oneline</span>
+                <span class="vig-tool-state">Done</span>
               </div>
-              <div class="shot-composer">Ask DomeOS, or use the global shortcut…</div>
+              <div class="vig-tool is-run">
+                <span class="vig-tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg></span>
+                <span class="vig-tool-name">Search sessions</span>
+                <span class="vig-tool-arg">login flow</span>
+                <span class="vig-tool-state">Running</span>
+              </div>
             </div>
-          </div>
+            <h3>Visible tool calls</h3>
+            <p>Every file read and command run is laid out in the conversation, with results folded straight back in.</p>
+          </article>
+
+          <article class="m-vig-card">
+            <div class="m-vig-art" aria-hidden="true">
+              <div class="vig-code">
+                <div class="vig-code-bar"><i></i><i></i><i></i><span>PowerShell</span></div>
+                <pre><code><span class="k">Get-ChildItem</span> <span class="p">-Path</span> <span class="s">.\logs</span> <span class="p">-Filter</span> <span class="s">*.log</span> |
+  <span class="k">Where-Object</span> { <span class="p">$_</span>.Length <span class="p">-gt</span> <span class="n">10MB</span> } |
+  <span class="k">Sort-Object</span> <span class="p">LastWriteTime</span> <span class="p">-Descending</span></code></pre>
+              </div>
+            </div>
+            <h3>Code rendering</h3>
+            <p>Syntax highlighting and one-click copy. Long snippets scroll sideways instead of breaking the layout.</p>
+          </article>
+
+          <article class="m-vig-card">
+            <div class="m-vig-art" aria-hidden="true">
+              <div class="vig-sess">
+                <div class="vig-sess-row is-active">
+                  <span class="vig-sess-t">Turn the weekly report into notes</span>
+                  <span class="vig-sess-m">Just now</span>
+                </div>
+                <div class="vig-sess-row">
+                  <span class="vig-sess-t">Explain this PowerShell snippet</span>
+                  <span class="vig-sess-m">2h ago</span>
+                </div>
+                <div class="vig-sess-row">
+                  <span class="vig-sess-t">Find the meeting conclusion</span>
+                  <span class="vig-sess-m">Yesterday</span>
+                </div>
+              </div>
+            </div>
+            <h3>Multiple sessions</h3>
+            <p>Search the session list any time, see tool calls and timings at a glance, and switch without losing context.</p>
+          </article>
         </div>
       </div>
     </section>
