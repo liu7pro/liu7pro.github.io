@@ -837,12 +837,12 @@ html[data-theme="dark"] .art-team {
   background: linear-gradient(135deg, #7c2d12, #1e293b 55%, #78350f);
 }
 
-/* 整卡可点 */
+/* 整卡可点：覆盖层挂在链接自身上，点击卡片任意位置（含「了解更多」）都会跳到对应官网 */
 .card-link {
   position: relative;
 }
 
-.card-link::after {
+.card-link .tlink::before {
   content: "";
   position: absolute;
   inset: 0;
