@@ -136,6 +136,12 @@
       return;
     }
 
+    var navLinks = host.querySelector(".nav-links");
+    if (navLinks) {
+      navLinks.insertBefore(a, navLinks.firstChild);
+      return;
+    }
+
     var brand = host.querySelector(".brand");
     if (brand && brand.parentNode === host) host.insertBefore(a, brand);
     else host.insertBefore(a, host.firstChild);
