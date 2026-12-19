@@ -24,7 +24,7 @@
   --line-2: #d2d2d2;
 
   /* 尺寸 */
-  --nav-h: 54px;
+  --nav-h: 60px;
   --pad: clamp(20px, 5vw, 76px);
   --max: 1600px;
 
