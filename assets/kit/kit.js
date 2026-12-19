@@ -216,58 +216,6 @@
     (document.body || document.documentElement).appendChild(menu);
   }
 
-  /* ---------------- 统一自定义光标（仅在页面没有自带光标时启用） ---------------- */
-  function mountCursor() {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (document.querySelector(".cursor-ring, .kit-cursor-ring")) return;
-
-    var ring = document.createElement("div");
-    ring.className = "kit-cursor-ring";
-    ring.setAttribute("aria-hidden", "true");
-    var dot = document.createElement("div");
-    dot.className = "kit-cursor-dot";
-    dot.setAttribute("aria-hidden", "true");
-    (document.body || document.documentElement).appendChild(ring);
-    (document.body || document.documentElement).appendChild(dot);
-    document.documentElement.classList.add("kit-cursor-ready");
-
-    var mx = -100, my = -100, rx = -100, ry = -100, shown = false, down = false;
-    var hoverSel = "a, button, .btn, [role=\"button\"], summary, .card, .member, .thanks-card, .product-card, .version-card";
-
-    document.addEventListener("mousemove", function (e) {
-      mx = e.clientX;
-      my = e.clientY;
-      if (!shown) {
-        shown = true;
-        ring.style.opacity = "1";
-        dot.style.opacity = "1";
-      }
-      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
-    }, { passive: true });
-
-    (function loop() {
-      rx += (mx - rx) * 0.3;
-      ry += (my - ry) * 0.3;
-      ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0) scale(" + (down ? 0.86 : 1) + ")";
-      window.requestAnimationFrame(loop);
-    })();
-
-    document.addEventListener("mouseover", function (e) {
-      if (e.target.closest && e.target.closest(hoverSel)) ring.classList.add("is-hover");
-    });
-    document.addEventListener("mouseout", function (e) {
-      if (e.target.closest && e.target.closest(hoverSel)) ring.classList.remove("is-hover");
-    });
-    document.addEventListener("mousedown", function () { down = true; });
-    document.addEventListener("mouseup", function () { down = false; });
-    document.addEventListener("mouseleave", function () {
-      ring.style.opacity = "0";
-      dot.style.opacity = "0";
-      shown = false;
-    });
-  }
-
   /* ---------------- 入场动效 ---------------- */
   function mountRise() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -305,7 +253,6 @@
     maybeRedirect();
     mountHubLink();
     mountLangSwitch();
-    mountCursor();
     mountRise();
   }
 

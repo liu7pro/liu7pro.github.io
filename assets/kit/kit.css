@@ -519,62 +519,32 @@ html[data-color-mode="light"] .kit-hub--floating {
   bottom: calc(100% + 8px);
 }
 
-/* ---------- 统一自定义光标（仅在页面没有自带光标时由 kit.js 注入） ---------- */
+/* ---------- 全站禁用自定义光标 / 鼠标跟随光效（隐藏历史残留元素并恢复系统光标） ---------- */
+.cursor-ring,
+.cursor-dot,
+.cursor-spark,
+.cursor-glow,
 .kit-cursor-ring,
 .kit-cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 10001;
-  pointer-events: none;
-  opacity: 0;
-  will-change: transform;
-  transition: opacity .25s ease, width .25s var(--kit-ease), height .25s var(--kit-ease),
-    border-color .25s ease, background .25s ease;
+  display: none !important;
 }
 
-.kit-cursor-ring {
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border-radius: 50%;
-  border: 1.5px solid color-mix(in srgb, var(--kit-accent) 80%, transparent);
-  background: color-mix(in srgb, var(--kit-accent) 8%, transparent);
-}
-
-.kit-cursor-ring.is-hover {
-  width: 50px;
-  height: 50px;
-  margin: -25px 0 0 -25px;
-  border-color: var(--kit-accent);
-  background: color-mix(in srgb, var(--kit-accent) 16%, transparent);
-}
-
-.kit-cursor-dot {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: var(--kit-accent);
-}
-
+html.cursor-ready,
+html.cursor-ready body,
+html.cursor-ready a,
+html.cursor-ready button,
+html.cursor-ready .btn,
+html.cursor-ready input,
+html.cursor-ready textarea,
+html.cursor-ready select,
+html.cursor-ready [role="button"],
 html.kit-cursor-ready,
 html.kit-cursor-ready body,
 html.kit-cursor-ready a,
 html.kit-cursor-ready button,
-html.kit-cursor-ready summary,
 html.kit-cursor-ready .btn,
 html.kit-cursor-ready [role="button"] {
-  cursor: none;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .kit-cursor-ring,
-  .kit-cursor-dot { display: none; }
-  html.kit-cursor-ready,
-  html.kit-cursor-ready body,
-  html.kit-cursor-ready a,
-  html.kit-cursor-ready button { cursor: auto; }
+  cursor: revert !important;
 }
 
 /* ---------- 入场动效（渐进增强，使用独立 translate 属性，不覆盖各站 3D 变换） ---------- */

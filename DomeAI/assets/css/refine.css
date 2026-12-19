@@ -507,31 +507,6 @@ html[data-theme="light"] body.home .hero-m .hero-badges span + span::before {
   -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
-.m-card::before,
-.m-release-card::before,
-.m-notes::before,
-.m-vig-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 0%),
-    var(--accent-soft),
-    transparent 68%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-
-.m-card:hover::before,
-.m-release-card:hover::before,
-.m-notes:hover::before,
-.m-vig-card:hover::before {
-  opacity: 1;
-}
-
 /* ============================================================
    核心能力：2×2 卡片 + 数据条
    ============================================================ */
