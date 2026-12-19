@@ -1018,7 +1018,7 @@ html[data-theme="dark"] .art-team {
   }
 }
 
-@media (max-width: 940px) {
+@media (max-width: 1200px) {
   .nav-links,
   .nav-cta {
     display: none;
