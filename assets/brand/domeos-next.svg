@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="DomeOS-Next">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#132542"/>
+      <stop offset="1" stop-color="#050a13"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8ec2ff"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67e8f9"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#tile)"/>
+  <rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#4f8cff" stroke-opacity=".22"/>
+  <rect x="13.5" y="15.5" width="37" height="31" rx="7" fill="none" stroke="url(#line)" stroke-width="2.1"/>
+  <path d="M13.5 24.5h37" stroke="url(#line)" stroke-width="2.1" stroke-linecap="round" opacity=".7"/>
+  <rect x="18.5" y="29" width="11.5" height="9.5" rx="2.4" fill="url(#fill)" opacity=".9"/>
+  <circle cx="39" cy="35" r="4.6" fill="none" stroke="url(#line)" stroke-width="1.9"/>
+  <circle cx="39" cy="35" r="1.5" fill="#67e8f9"/>
+  <path d="M18.5 43h27" stroke="url(#line)" stroke-width="1.7" stroke-linecap="round" opacity=".45"/>
+</svg>
