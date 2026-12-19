@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DomeOS Team</title>
+<meta name="description" content="DomeOS Team 제작: Dome AI 네이티브 AI 어시스턴트, DomeOS-Next 경량화 시스템, FireflyOS 반딧불이 테마 시스템. 핵심 기능을 희생하지 않으면서 Windows 시스템 점유율을 낮춥니다.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DomeOS Team">
+<meta property="og:description" content="Dome AI · DomeOS-Next · FireflyOS. DomeOS Team 제작.">
+<link rel="icon" href="../assets/brand/domeos.svg" type="image/svg+xml">
+<link rel="canonical" href="https://liu7pro.github.io/ko/">
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem('domeos-home-theme');
+      var m = s === 'light' || s === 'dark' ? s
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', m);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  html[data-theme="light"]{background:#fff}
+  html[data-theme="dark"]{background:#111}
+</style>
+<link rel="stylesheet" href="../assets/css/ms.css?v=1">
+<link rel="alternate" hreflang="zh-CN" href="https://liu7pro.github.io/">
+<link rel="alternate" hreflang="en" href="https://liu7pro.github.io/en/">
+<link rel="alternate" hreflang="ja" href="https://liu7pro.github.io/ja/">
+<link rel="alternate" hreflang="ko" href="https://liu7pro.github.io/ko/">
+<link rel="alternate" hreflang="es" href="https://liu7pro.github.io/es/">
+<link rel="alternate" hreflang="fr" href="https://liu7pro.github.io/fr/">
+<link rel="alternate" hreflang="de" href="https://liu7pro.github.io/de/">
+<link rel="alternate" hreflang="ru" href="https://liu7pro.github.io/ru/">
+<link rel="alternate" hreflang="zh-TW" href="https://liu7pro.github.io/zh-TW/">
+<link rel="alternate" hreflang="x-default" href="https://liu7pro.github.io/">
+<link rel="stylesheet" href="../assets/kit/kit.css">
+</head>
+<body>
+
+<a class="skip" href="#main">주요 콘텐츠로 건너뛰기</a>
+
+<!-- 顶部公告条 -->
+<div class="alert">
+  <div class="alert-inner">
+    <span>Dome AI v4.0 “DateofBirth” 출시, WinUI 3 네이티브 재작성</span>
+    <a href="/DomeAI/ko/">지금 다운로드</a>
+  </div>
+</div>
+
+<!-- 导航栏 -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./" aria-label="DomeOS 홈">
+      <img class="brand-logo brand-logo-light" src="../assets/brand/domeos-team-light.png" alt="">
+      <img class="brand-logo brand-logo-dark" src="../assets/brand/domeos-team-dark.png" alt="">
+    </a>
+
+    <nav class="nav-links" aria-label="주 탐색">
+      <a href="/DomeAI/ko/">Dome AI</a>
+      <a href="/DomeOS-Next/ko/">DomeOS-Next</a>
+      <a href="/FireflyOS/ko/">FireflyOS</a>
+      <a href="/DomeOS-Team/ko/">팀</a>
+      <a href="#software">전체 제품</a>
+      <a href="https://cangqiongya.github.io/" target="_blank" rel="noopener">DomeOS 下载中心</a>
+    </nav>
+
+    <span class="nav-spacer"></span>
+
+    <div class="nav-tools">
+      <a class="icon-btn" href="/DomeOS-Team/ko/legal.html" aria-label="사용자 약관 및 개인정보 처리방침" title="사용자 약관 및 개인정보 처리방침">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.6-8 9.5C7.4 20.6 4 16.5 4 12V7l8-4z"/><path d="m9 12 2 2 4-4"/></svg>
+      </a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="밝기·어둡기 모드 전환">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+      </button>
+      
+      <a class="nav-cta" href="/DomeOS-Team/ko/about.html">About DomeOS Team</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <a href="/DomeAI/ko/">Dome AI</a>
+    <a href="/DomeOS-Next/ko/">DomeOS-Next</a>
+    <a href="/FireflyOS/ko/">FireflyOS</a>
+    <a href="/DomeOS-Team/ko/">팀</a>
+    <a href="#software">전체 제품</a>
+    <a href="https://cangqiongya.github.io/" target="_blank" rel="noopener">DomeOS 下载中心</a>
+    
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero 轮播 -->
+  <section class="hero" aria-label="엄선한 제품" aria-roledescription="carousel">
+    <div class="wrap hero-inner">
+
+      <!-- Slide 1 · Dome AI -->
+      <article class="slide on" data-slide aria-label="1 / 3">
+        <div class="slide-copy">
+          <span class="slide-tag">신규 출시</span>
+          <h1>Dome AI: Windows를 위한 네이티브 AI 어시스턴트</h1>
+          <p>UI 계층을 WinUI 3와 Windows App SDK로 재작성했습니다. 더블 클릭하면 바로 실행되고, 백그라운드 상주 시 수십 MB만 차지하며, 세션, 도구 호출, 코드 렌더링까지 모두 데스크톱에서 처리됩니다.</p>
+          <div class="slide-actions">
+            <a class="btn btn-primary" href="/DomeAI/ko/download.html">Windows 버전 다운로드</a>
+            <a class="btn btn-ghost" href="/DomeAI/ko/guide.html">사용 가이드 보기</a>
+          </div>
+        </div>
+        <div class="slide-art">
+          <div class="art-window">
+            <div class="art-bar">
+              <img src="../assets/brand/dome-ai.png" alt="">
+              <span>Dome AI</span>
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="chat">
+              <aside class="chat-side">
+                <div class="chat-search">세션 검색</div>
+                <div class="chat-item on">주간 보고서와 다음 주 계획 정리</div>
+                <div class="chat-item">이 PowerShell을 설명해 줘</div>
+                <div class="chat-item">회의 결론 찾기</div>
+                <div class="chat-item">로그인 프로세스 재구성</div>
+              </aside>
+              <div class="chat-main">
+                <div class="bubble me">이 주간 보고서를 요점으로 정리하고, 다음 주 계획도 작성해 줘.</div>
+                <div class="bubble">읽었습니다: <b>주간보고서.docx</b>, 작업 항목은 3건입니다.<br><b>이번 주 요점</b><br>· 로그인 프로세스 재구성 완료, 오류율 0.4%로 감소<br>· UI 검수 완료, 상호작용 문제 3건 잔여</div>
+                <div class="chat-input">메시지를 입력하거나, 전역 단축키로 호출하세요…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 2 · DomeOS-Next -->
+      <article class="slide" data-slide aria-label="2 / 3">
+        <div class="slide-copy">
+          <span class="slide-tag">정품 기반 경량화</span>
+          <h1>DomeOS-Next: 정품에서 덜어내기</h1>
+          <p>드라이버, 시스템 업데이트, 핵심 구성 요소는 유지하고, 불필요한 기본 설치 앱과 백그라운드 부담만 덜어냈습니다. 경량화 이후에도 여전히 완전한 Windows입니다.</p>
+          <div class="slide-actions">
+            <a class="btn btn-primary" href="/DomeOS-Next/ko/">DomeOS-Next 알아보기</a>
+            <a class="btn btn-ghost" href="https://pan.legspcpd.top/s/qXHm" target="_blank" rel="noopener">이미지 받기</a>
+          </div>
+        </div>
+        <div class="slide-art">
+          <div class="art-window">
+            <div class="art-bar">
+              <img src="../assets/brand/domeos-next.svg" alt="">
+              <span>DomeOS-Next · 실제 데스크톱</span>
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <img class="art-shot" src="../assets/brand/next-light.jpg" alt="DomeOS-Next 데스크톱 미리보기">
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 3 · FireflyOS -->
+      <article class="slide" data-slide aria-label="3 / 3">
+        <div class="slide-copy">
+          <span class="slide-tag">반딧불이 테마 · 4세대 시스템 지원</span>
+          <h1>FireflyOS: Windows가 다시 빛나도록</h1>
+          <p>Windows 7부터 Windows 11까지, 동일한 경량화 철학. 불필요한 앱과 백그라운드 서비스를 제거해 실제로 실행 중인 프로그램에 자원을 남깁니다.</p>
+          <div class="slide-actions">
+            <a class="btn btn-primary" href="/FireflyOS/ko/">FireflyOS 알아보기</a>
+            <a class="btn btn-ghost" href="https://pan.legspcpd.top/s/OBcO" target="_blank" rel="noopener">이미지 받기</a>
+          </div>
+        </div>
+        <div class="slide-art">
+          <div class="vers">
+            <div class="vers-item"><b>7</b><small>클래식 에디션 · 경량</small></div>
+            <div class="vers-item"><b>8.1</b><small>클래식 에디션 · 가볍고 쾌적</small></div>
+            <div class="vers-item"><b>10</b><small>모던 에디션 · 호환</small></div>
+            <div class="vers-item"><b>11</b><small>모던 에디션 · 완전</small></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="hero-ctrl">
+      <div class="wrap hero-ctrl-inner">
+        <button type="button" id="prevBtn" aria-label="이전 이미지">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" id="nextBtn" aria-label="다음 이미지">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="play" id="playBtn" aria-label="자동 넘김 일시정지">
+          <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>
+          <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"/></svg>
+        </button>
+        <div class="hero-dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全部产品 -->
+  <section class="sec" id="software">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>전체 제품</h2>
+        <p>세 작품, 하나의 흐름: 핵심 기능을 희생하지 않으면서 Windows를 더 가볍고, 더 빠르게, 더 쓰기 편하게 만듭니다.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card card-link">
+          <div class="card-art"><div class="art art-ai"><img class="logo" src="../assets/brand/dome-ai.png" alt=""></div></div>
+          <h3>Dome AI</h3>
+          <p>AI Agent의 Windows 네이티브 클라이언트, WinUI 3로 재작성, MCP 도구 호출 시각화.</p>
+          <a class="tlink" href="/DomeAI/ko/">자세히 알아보기</a>
+        </article>
+
+        <article class="card card-link">
+          <div class="card-art"><div class="art art-next"><img class="logo" src="../assets/brand/domeos-next.svg" alt=""></div></div>
+          <h3>DomeOS-Next</h3>
+          <p>정품 Windows 기반의 경량화 방안으로, 드라이버와 업데이트는 유지하고 불필요한 부담만 덜어냈습니다.</p>
+          <a class="tlink" href="/DomeOS-Next/ko/">자세히 알아보기</a>
+        </article>
+
+        <article class="card card-link">
+          <div class="card-art"><div class="art art-fly"><img class="logo" src="../assets/brand/fireflyos.svg" alt=""></div></div>
+          <h3>FireflyOS</h3>
+          <p>반딧불이 테마의 경량화 시스템으로, Windows 7 / 8.1 / 10 / 11 네 가지 버전을 지원합니다.</p>
+          <a class="tlink" href="/FireflyOS/ko/">자세히 알아보기</a>
+        </article>
+
+        <article class="card card-link">
+          <div class="card-art"><div class="art art-team"><img class="logo" src="../assets/brand/domeos.svg" alt=""></div></div>
+          <h3>DomeOS Team</h3>
+          <p>Windows 경량화 및 최적화에 집중하는 제작 팀, 멤버, 감사 인사, 연락처.</p>
+          <a class="tlink" href="/DomeOS-Team/ko/">자세히 알아보기</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 横向大卡 -->
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <div class="wide">
+        <div class="wide-art">
+          <img src="../assets/brand/next-dark.jpg" alt="DomeOS-Next 어두운 모드 데스크톱">
+        </div>
+        <div class="wide-copy">
+          <h2>경량화 이후에도 여전히 완전한 Windows</h2>
+          <p>하드웨어 드라이버 및 주변기기 지원, Windows 업데이트 기능, 핵심 구성 요소, 일상 소프트웨어 호환성은 모두 유지됩니다. 변경은 절제하고, 안정성을 최우선 목표로 삼아, 경량화를 위해 신뢰성을 희생하지 않습니다.</p>
+          <a class="btn btn-primary" href="/DomeOS-Next/ko/">경량화 범위 보기</a>
+        </div>
+      </div>
+
+      <div class="wide flip">
+        <div class="wide-art">
+          <img src="../assets/brand/fireflyos-desktop.jpg" alt="FireflyOS 桌面预览">
+        </div>
+        <div class="wide-copy">
+          <h2>네이티브 경험, 새로 배워야 할 조작이 없습니다</h2>
+          <p>Windows의 기존 조작 방식과 시각 언어를 그대로 유지합니다. 덜어내는 것은 시스템 속 보이지 않는 부담이지, 매일 사용하는 기능이 아닙니다.</p>
+          <a class="tlink" href="/FireflyOS/ko/">FireflyOS의 네 가지 버전 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>왜 이 일을 하는가</h2>
+        <p>시스템이 점점 무거워지는 것은 모든 Windows 사용자가 마주한 문제입니다. 우리는 기본 설치 앱과 백그라운드에서부터 접근했습니다.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>4세대 시스템</b><span>Windows 7 / 8.1 / 10 / 11 전부 지원</span></div>
+        <div class="stat"><b>핵심 유지</b><span>드라이버, 업데이트, 자주 쓰는 기능 모두 유지</span></div>
+        <div class="stat"><b>네이티브 조작</b><span>새로 배워야 할 조작이 없습니다</span></div>
+        <div class="stat"><b>지속적 유지보수</b><span>버전 정보는 공식 웹사이트에 일괄 공개</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三列：怎么选 -->
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>어떤 것을 선택할까</h2>
+        <p>세 제품이 해결하는 문제는 서로 다르니, 사용 환경에 맞춰 선택하세요.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-art"><div class="art art-ai"><img class="logo" src="../assets/brand/dome-ai.png" alt=""></div></div>
+          <h3>AI 어시스턴트가 필요하다면</h3>
+          <p>Dome AI는 데스크톱 애플리케이션으로, 기존 시스템에 설치하면 됩니다. 낮은 점유율로 트레이에 상주하며, 전역 단축키로 언제든 호출할 수 있습니다.</p>
+          <a class="tlink" href="/DomeAI/ko/">Dome AI 다운로드</a>
+        </article>
+
+        <article class="card">
+          <div class="card-art"><div class="art art-next"><img class="logo" src="../assets/brand/domeos-next.svg" alt=""></div></div>
+          <h3>깔끔한 모던 시스템이 필요하다면</h3>
+          <p>DomeOS-Next는 정품 Windows를 경량화한 시스템으로, Windows 10 / 11 기기에 적합하며 호환성과 장기 사용 가능성을 추구합니다.</p>
+          <a class="tlink" href="/DomeOS-Next/ko/">DomeOS-Next 받기</a>
+        </article>
+
+        <article class="card">
+          <div class="card-art"><div class="art art-fly"><img class="logo" src="../assets/brand/fireflyos.svg" alt=""></div></div>
+          <h3>오래된 기기를 몇 년 더 쓰고 싶다면</h3>
+          <p>FireflyOS는 Windows 7과 8.1을 포괄하며, 실제로 실행 중인 프로그램에 자원을 남겨 오래된 기기에서도 쾌적하게 동작하도록 합니다.</p>
+          <a class="tlink" href="/FireflyOS/ko/">FireflyOS 받기</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div>
+        <h4>제품</h4>
+        <ul>
+          <li><a href="/DomeAI/ko/">Dome AI</a></li>
+          <li><a href="/DomeOS-Next/ko/">DomeOS-Next</a></li>
+          <li><a href="/FireflyOS/ko/">FireflyOS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Dome AI</h4>
+        <ul>
+          <li><a href="/DomeAI/ko/">제품 소개</a></li>
+          <li><a href="/DomeAI/ko/guide.html">사용 가이드</a></li>
+          <li><a href="/DomeAI/ko/download.html">다운로드</a></li>
+          <li><a href="/DomeAI/ko/">English</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>경량화 시스템</h4>
+        <ul>
+          <li><a href="/DomeOS-Next/ko/">DomeOS-Next</a></li>
+          <li><a href="/FireflyOS/ko/">FireflyOS</a></li>
+          <li><a href="/DomeOS-Next/ko/">English</a></li>
+          <li><a href="/FireflyOS/ko/">English</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>팀</h4>
+        <ul>
+          <li><a href="/DomeOS-Team/ko/">DomeOS Team 소개</a></li>
+          <li><a href="/DomeOS-Team/ko/about.html">소개</a></li>
+          <li><a href="/DomeOS-Team/ko/#people">멤버 및 감사 인사</a></li>
+          <li><a href="/DomeOS-Team/ko/#contact">문의하기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>다운로드</h4>
+        <ul>
+          <li><a href="https://cangqiongya.github.io/" target="_blank" rel="noopener">DomeOS 下载中心</a></li>
+          <li><a href="https://pan.legspcpd.top/s/qXHm" target="_blank" rel="noopener">DomeOS-Next 이미지</a></li>
+          <li><a href="https://pan.legspcpd.top/s/OBcO" target="_blank" rel="noopener">FireflyOS 이미지</a></li>
+          <li><a href="/DomeAI/ko/download.html">Dome AI 설치 패키지</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>약관</h4>
+        <ul>
+          <li><a href="/DomeOS-Team/ko/legal.html">사용자 약관 및 개인정보 처리방침</a></li>
+          <li><a href="https://github.com/liu7pro" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="grow"></span>
+      <div class="legal">
+        <a href="/DomeOS-Team/ko/legal.html">개인정보</a>
+        <a href="/DomeOS-Team/ko/legal.html">사용 약관</a>
+        <span>© 2026 DomeOS Team</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var KEY = 'domeos-home-theme';
+
+  /* ---------- 主题切换 ---------- */
+  var themeBtn = document.getElementById('themeBtn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  }
+
+  /* ---------- 导航吸顶描边 ---------- */
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('stuck', window.scrollY > 4);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 移动端抽屉 ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('drawer');
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener('click', function () {
+      var open = drawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    drawer.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        drawer.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  /* ---------- Hero 轮播 ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('[data-slide]'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#dots i'));
+  var playBtn = document.getElementById('playBtn');
+  var idx = 0;
+  var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer = null;
+
+  function show(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach(function (s, i) { s.classList.toggle('on', i === idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+
+  function start() {
+    stop();
+    if (paused) return;
+    timer = setInterval(function () { show(idx + 1); }, 6500);
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  var prev = document.getElementById('prevBtn');
+  var next = document.getElementById('nextBtn');
+  if (prev) prev.addEventListener('click', function () { show(idx - 1); start(); });
+  if (next) next.addEventListener('click', function () { show(idx + 1); start(); });
+
+  if (playBtn) {
+    playBtn.classList.toggle('paused', paused);
+    playBtn.setAttribute('aria-label', paused ? '슬라이드쇼 재생' : '자동 넘김 일시정지');
+    playBtn.addEventListener('click', function () {
+      paused = !paused;
+      playBtn.classList.toggle('paused', paused);
+      playBtn.setAttribute('aria-label', paused ? '슬라이드쇼 재생' : '자동 넘김 일시정지');
+      start();
+    });
+  }
+
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    hero.addEventListener('mouseenter', stop);
+    hero.addEventListener('mouseleave', start);
+  }
+
+  start();
+})();
+</script>
+
+<script src="../assets/kit/kit.js" data-site-root="/" defer></script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DomeOS Team</title>
+<meta name="description" content="De DomeOS Team: el asistente de IA nativo Dome AI, el sistema simplificado DomeOS-Next y el sistema FireflyOS con temática de luciérnaga. Reduce el consumo de Windows sin sacrificar las funciones esenciales.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DomeOS Team">
+<meta property="og:description" content="Dome AI · DomeOS-Next · FireflyOS. Una creación de DomeOS Team.">
+<link rel="icon" href="../assets/brand/domeos.svg" type="image/svg+xml">
+<link rel="canonical" href="https://liu7pro.github.io/es/">
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem('domeos-home-theme');
+      var m = s === 'light' || s === 'dark' ? s
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', m);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  html[data-theme="light"]{background:#fff}
+  html[data-theme="dark"]{background:#111}
+</style>
+<link rel="stylesheet" href="../assets/css/ms.css?v=1">
+<link rel="alternate" hreflang="zh-CN" href="https://liu7pro.github.io/">
+<link rel="alternate" hreflang="en" href="https://liu7pro.github.io/en/">
+<link rel="alternate" hreflang="ja" href="https://liu7pro.github.io/ja/">
+<link rel="alternate" hreflang="ko" href="https://liu7pro.github.io/ko/">
+<link rel="alternate" hreflang="es" href="https://liu7pro.github.io/es/">
+<link rel="alternate" hreflang="fr" href="https://liu7pro.github.io/fr/">
+<link rel="alternate" hreflang="de" href="https://liu7pro.github.io/de/">
+<link rel="alternate" hreflang="ru" href="https://liu7pro.github.io/ru/">
+<link rel="alternate" hreflang="zh-TW" href="https://liu7pro.github.io/zh-TW/">
+<link rel="alternate" hreflang="x-default" href="https://liu7pro.github.io/">
+<link rel="stylesheet" href="../assets/kit/kit.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Ir al contenido principal</a>
+
+<!-- 顶部公告条 -->
+<div class="alert">
+  <div class="alert-inner">
+    <span>Dome AI v4.0 «DateofBirth» ya está disponible, reescrito de forma nativa con WinUI 3</span>
+    <a href="/DomeAI/es/">Descargar ahora</a>
+  </div>
+</div>
+
+<!-- 导航栏 -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./" aria-label="Inicio de DomeOS">
+      <img class="brand-logo brand-logo-light" src="../assets/brand/domeos-team-light.png" alt="">
+      <img class="brand-logo brand-logo-dark" src="../assets/brand/domeos-team-dark.png" alt="">
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="/DomeAI/es/">Dome AI</a>
+      <a href="/DomeOS-Next/es/">DomeOS-Next</a>
+      <a href="/FireflyOS/es/">FireflyOS</a>
+      <a href="/DomeOS-Team/es/">Equipo</a>
+      <a href="#software">Todos los productos</a>
+      <a href="https://cangqiongya.github.io/" target="_blank" rel="noopener">DomeOS 下载中心</a>
+    </nav>
+
+    <span class="nav-spacer"></span>
+
+    <div class="nav-tools">
+      <a class="icon-btn" href="/DomeOS-Team/es/legal.html" aria-label="Acuerdo de usuario y política de privacidad" title="Acuerdo de usuario y política de privacidad">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.6-8 9.5C7.4 20.6 4 16.5 4 12V7l8-4z"/><path d="m9 12 2 2 4-4"/></svg>
+      </a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar entre modo claro y oscuro">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+      </button>
+      
+      <a class="nav-cta" href="/DomeOS-Team/es/about.html">About DomeOS Team</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <a href="/DomeAI/es/">Dome AI</a>
+    <a href="/DomeOS-Next/es/">DomeOS-Next</a>
+    <a href="/FireflyOS/es/">FireflyOS</a>
+    <a href="/DomeOS-Team/es/">Equipo</a>
+    <a href="#software">Todos los productos</a>
+    <a href="https://cangqiongya.github.io/" target="_blank" rel="noopener">DomeOS 下载中心</a>
+    
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero 轮播 -->
+  <section class="hero" aria-label="Productos destacados" aria-roledescription="carousel">
+    <div class="wrap hero-inner">
+
+      <!-- Slide 1 · Dome AI -->
+      <article class="slide on" data-slide aria-label="1 / 3">
+        <div class="slide-copy">
+          <span class="slide-tag">Nuevo lanzamiento</span>
+          <h1>Dome AI: el asistente de IA nativo para Windows</h1>
+          <p>La capa de interfaz está reescrita con WinUI 3 y Windows App SDK. Se abre con doble clic, en segundo plano ocupa solo unas decenas de MB y las sesiones, las llamadas a herramientas y el renderizado de código se realizan en el escritorio.</p>
+          <div class="slide-actions">
+            <a class="btn btn-primary" href="/DomeAI/es/download.html">Descargar la versión para Windows</a>
+            <a class="btn btn-ghost" href="/DomeAI/es/guide.html">Ver la guía de uso</a>
+          </div>
+        </div>
+        <div class="slide-art">
+          <div class="art-window">
+            <div class="art-bar">
+              <img src="../assets/brand/dome-ai.png" alt="">
+              <span>Dome AI</span>
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="chat">
+              <aside class="chat-side">
+                <div class="chat-search">Buscar sesiones</div>
+                <div class="chat-item on">Resumir el informe semanal y el plan de la próxima semana</div>
+                <div class="chat-item">Explícame este fragmento de PowerShell</div>
+                <div class="chat-item">Buscar las conclusiones de la reunión</div>
+                <div class="chat-item">Reestructuración del flujo de inicio de sesión</div>
+              </aside>
+              <div class="chat-main">
+                <div class="bubble me">Ayúdame a resumir este informe semanal en puntos clave y hazme un plan para la semana que viene.</div>
+                <div class="bubble">Leído <b>informe-semanal.docx</b>, con 3 elementos de trabajo en total.<br><b>Puntos clave de esta semana</b><br>· Se completó la reestructuración del flujo de inicio de sesión y la tasa de anomalías se redujo al 0.4%<br>· Revisión de la interfaz completada; quedan 3 problemas de interacción pendientes</div>
+                <div class="chat-input">Escribe un mensaje o usa el atajo global para invocarlo…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 2 · DomeOS-Next -->
+      <article class="slide" data-slide aria-label="2 / 3">
+        <div class="slide-copy">
+          <span class="slide-tag">Simplificado a partir del original</span>
+          <h1>DomeOS-Next: restar sobre la versión original</h1>
+          <p>Conserva los controladores, las actualizaciones del sistema y los componentes esenciales, y solo elimina las cargas de preinstalación y en segundo plano que no hacen falta. Tras la simplificación sigue siendo un Windows completo.</p>
+          <div class="slide-actions">
+            <a class="btn btn-primary" href="/DomeOS-Next/es/">Conocer DomeOS-Next</a>
+            <a class="btn btn-ghost" href="https://pan.legspcpd.top/s/qXHm" target="_blank" rel="noopener">Obtener la imagen</a>
+          </div>
+        </div>
+        <div class="slide-art">
+          <div class="art-window">
+            <div class="art-bar">
+              <img src="../assets/brand/domeos-next.svg" alt="">
+              <span>DomeOS-Next · Escritorio real</span>
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <img class="art-shot" src="../assets/brand/next-light.jpg" alt="Vista previa del escritorio de DomeOS-Next">
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 3 · FireflyOS -->
+      <article class="slide" data-slide aria-label="3 / 3">
+        <div class="slide-copy">
+          <span class="slide-tag">Temática de luciérnaga · Cobertura de cuatro generaciones de sistemas</span>
+          <h1>FireflyOS: haz que Windows vuelva a brillar</h1>
+          <p>De Windows 7 a Windows 11, un mismo enfoque de simplificación. Se eliminan las aplicaciones redundantes y los servicios en segundo plano para dejar los recursos a los programas que realmente se están ejecutando.</p>
+          <div class="slide-actions">
+            <a class="btn btn-primary" href="/FireflyOS/es/">Conocer FireflyOS</a>
+            <a class="btn btn-ghost" href="https://pan.legspcpd.top/s/OBcO" target="_blank" rel="noopener">Obtener la imagen</a>
+          </div>
+        </div>
+        <div class="slide-art">
+          <div class="vers">
+            <div class="vers-item"><b>7</b><small>Versión clásica · Ligera</small></div>
+            <div class="vers-item"><b>8.1</b><small>Versión clásica · Ágil</small></div>
+            <div class="vers-item"><b>10</b><small>Versión moderna · Compatible</small></div>
+            <div class="vers-item"><b>11</b><small>Versión moderna · Completa</small></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="hero-ctrl">
+      <div class="wrap hero-ctrl-inner">
+        <button type="button" id="prevBtn" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" id="nextBtn" aria-label="Siguiente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="play" id="playBtn" aria-label="Pausar la presentación">
+          <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>
+          <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"/></svg>
+        </button>
+        <div class="hero-dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全部产品 -->
+  <section class="sec" id="software">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Todos los productos</h2>
+        <p>Tres obras, una misma línea: hacer que Windows sea más ligero, más rápido y más cómodo sin sacrificar las funciones esenciales.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card card-link">
+          <div class="card-art"><div class="art art-ai"><img class="logo" src="../assets/brand/dome-ai.png" alt=""></div></div>
+          <h3>Dome AI</h3>
+          <p>Cliente nativo de Windows para AI Agent, reescrito con WinUI 3, con visualización de las llamadas a herramientas MCP.</p>
+          <a class="tlink" href="/DomeAI/es/">Más información</a>
+        </article>
+
+        <article class="card card-link">
+          <div class="card-art"><div class="art art-next"><img class="logo" src="../assets/brand/domeos-next.svg" alt=""></div></div>
+          <h3>DomeOS-Next</h3>
+          <p>Solución de simplificación basada en Windows original que conserva los controladores y las actualizaciones, y solo elimina las cargas innecesarias.</p>
+          <a class="tlink" href="/DomeOS-Next/es/">Más información</a>
+        </article>
+
+        <article class="card card-link">
+          <div class="card-art"><div class="art art-fly"><img class="logo" src="../assets/brand/fireflyos.svg" alt=""></div></div>
+          <h3>FireflyOS</h3>
+          <p>Sistema simplificado con temática de luciérnaga que cubre las cuatro versiones de Windows 7 / 8.1 / 10 / 11.</p>
+          <a class="tlink" href="/FireflyOS/es/">Más información</a>
+        </article>
+
+        <article class="card card-link">
+          <div class="card-art"><div class="art art-team"><img class="logo" src="../assets/brand/domeos.svg" alt=""></div></div>
+          <h3>DomeOS Team</h3>
+          <p>Equipo de creación especializado en simplificar y optimizar Windows: miembros, agradecimientos y datos de contacto.</p>
+          <a class="tlink" href="/DomeOS-Team/es/">Más información</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 横向大卡 -->
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <div class="wide">
+        <div class="wide-art">
+          <img src="../assets/brand/next-dark.jpg" alt="Escritorio de DomeOS-Next en modo oscuro">
+        </div>
+        <div class="wide-copy">
+          <h2>Tras la simplificación, sigue siendo un Windows completo</h2>
+          <p>Se conservan íntegramente la compatibilidad con controladores de hardware y periféricos, la capacidad de actualización de Windows, los componentes esenciales y la compatibilidad con los programas habituales. Los cambios son comedidos, con la estabilidad como objetivo prioritario, sin sacrificar la fiabilidad en aras de la simplificación.</p>
+          <a class="btn btn-primary" href="/DomeOS-Next/es/">Ver el alcance de la simplificación</a>
+        </div>
+      </div>
+
+      <div class="wide flip">
+        <div class="wide-art">
+          <img src="../assets/brand/fireflyos-desktop.jpg" alt="FireflyOS 桌面预览">
+        </div>
+        <div class="wide-copy">
+          <h2>Experiencia nativa, sin necesidad de volver a aprender ninguna operación</h2>
+          <p>Conserva la interacción y el lenguaje visual originales de Windows. Lo que se simplifica son las cargas invisibles del sistema, no las funciones que usas cada día.</p>
+          <a class="tlink" href="/FireflyOS/es/">Ver las cuatro versiones de FireflyOS</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Por qué hacemos esto</h2>
+        <p>Los sistemas son cada vez más pesados, un problema al que se enfrentan todos los usuarios de Windows. Nosotros hemos optado por empezar por las preinstalaciones y los procesos en segundo plano.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>4 generaciones de sistemas</b><span>Cobertura completa de Windows 7 / 8.1 / 10 / 11</span></div>
+        <div class="stat"><b>Se conserva lo esencial</b><span>Controladores, actualizaciones y funciones habituales se conservan íntegramente</span></div>
+        <div class="stat"><b>Interacción nativa</b><span>No hace falta volver a aprender ninguna operación</span></div>
+        <div class="stat"><b>Mantenimiento continuo</b><span>La información de versiones se publica siempre en el sitio web oficial</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三列：怎么选 -->
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Cuál elegir</h2>
+        <p>Los tres productos resuelven problemas distintos; elige según tu caso de uso.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-art"><div class="art art-ai"><img class="logo" src="../assets/brand/dome-ai.png" alt=""></div></div>
+          <h3>Quiero un asistente de IA</h3>
+          <p>Dome AI es una aplicación de escritorio que se instala sobre el sistema que ya tienes. Permanece en la bandeja del sistema con un consumo mínimo y se puede invocar en cualquier momento con un atajo global.</p>
+          <a class="tlink" href="/DomeAI/es/">Descargar Dome AI</a>
+        </article>
+
+        <article class="card">
+          <div class="card-art"><div class="art art-next"><img class="logo" src="../assets/brand/domeos-next.svg" alt=""></div></div>
+          <h3>Quiero un sistema moderno y limpio</h3>
+          <p>DomeOS-Next está simplificado a partir de Windows original, es adecuado para dispositivos con Windows 10 / 11 y busca la compatibilidad y la disponibilidad a largo plazo.</p>
+          <a class="tlink" href="/DomeOS-Next/es/">Obtener DomeOS-Next</a>
+        </article>
+
+        <article class="card">
+          <div class="card-art"><div class="art art-fly"><img class="logo" src="../assets/brand/fireflyos.svg" alt=""></div></div>
+          <h3>Para que los equipos antiguos aguanten unos años más</h3>
+          <p>FireflyOS cubre Windows 7 y 8.1, deja los recursos para los programas que realmente se están ejecutando y mantiene fluidas las máquinas antiguas.</p>
+          <a class="tlink" href="/FireflyOS/es/">Obtener FireflyOS</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div>
+        <h4>Productos</h4>
+        <ul>
+          <li><a href="/DomeAI/es/">Dome AI</a></li>
+          <li><a href="/DomeOS-Next/es/">DomeOS-Next</a></li>
+          <li><a href="/FireflyOS/es/">FireflyOS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Dome AI</h4>
+        <ul>
+          <li><a href="/DomeAI/es/">Presentación del producto</a></li>
+          <li><a href="/DomeAI/es/guide.html">Guía de uso</a></li>
+          <li><a href="/DomeAI/es/download.html">Descargar</a></li>
+          <li><a href="/DomeAI/es/">English</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sistema simplificado</h4>
+        <ul>
+          <li><a href="/DomeOS-Next/es/">DomeOS-Next</a></li>
+          <li><a href="/FireflyOS/es/">FireflyOS</a></li>
+          <li><a href="/DomeOS-Next/es/">English</a></li>
+          <li><a href="/FireflyOS/es/">English</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Equipo</h4>
+        <ul>
+          <li><a href="/DomeOS-Team/es/">Acerca de DomeOS Team</a></li>
+          <li><a href="/DomeOS-Team/es/about.html">Acerca de</a></li>
+          <li><a href="/DomeOS-Team/es/#people">Miembros y agradecimientos</a></li>
+          <li><a href="/DomeOS-Team/es/#contact">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Descargar</h4>
+        <ul>
+          <li><a href="https://cangqiongya.github.io/" target="_blank" rel="noopener">DomeOS 下载中心</a></li>
+          <li><a href="https://pan.legspcpd.top/s/qXHm" target="_blank" rel="noopener">Imagen de DomeOS-Next</a></li>
+          <li><a href="https://pan.legspcpd.top/s/OBcO" target="_blank" rel="noopener">Imagen de FireflyOS</a></li>
+          <li><a href="/DomeAI/es/download.html">Paquete de instalación de Dome AI</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Acuerdos</h4>
+        <ul>
+          <li><a href="/DomeOS-Team/es/legal.html">Acuerdo de usuario y política de privacidad</a></li>
+          <li><a href="https://github.com/liu7pro" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="grow"></span>
+      <div class="legal">
+        <a href="/DomeOS-Team/es/legal.html">Privacidad</a>
+        <a href="/DomeOS-Team/es/legal.html">Condiciones de uso</a>
+        <span>© 2026 DomeOS Team</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var KEY = 'domeos-home-theme';
+
+  /* ---------- 主题切换 ---------- */
+  var themeBtn = document.getElementById('themeBtn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  }
+
+  /* ---------- 导航吸顶描边 ---------- */
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('stuck', window.scrollY > 4);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 移动端抽屉 ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('drawer');
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener('click', function () {
+      var open = drawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    drawer.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        drawer.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  /* ---------- Hero 轮播 ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('[data-slide]'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#dots i'));
+  var playBtn = document.getElementById('playBtn');
+  var idx = 0;
+  var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer = null;
+
+  function show(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach(function (s, i) { s.classList.toggle('on', i === idx); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+
+  function start() {
+    stop();
+    if (paused) return;
+    timer = setInterval(function () { show(idx + 1); }, 6500);
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  var prev = document.getElementById('prevBtn');
+  var next = document.getElementById('nextBtn');
+  if (prev) prev.addEventListener('click', function () { show(idx - 1); start(); });
+  if (next) next.addEventListener('click', function () { show(idx + 1); start(); });
+
+  if (playBtn) {
+    playBtn.classList.toggle('paused', paused);
+    playBtn.setAttribute('aria-label', paused ? 'Reproducir la presentación' : 'Pausar la presentación');
+    playBtn.addEventListener('click', function () {
+      paused = !paused;
+      playBtn.classList.toggle('paused', paused);
+      playBtn.setAttribute('aria-label', paused ? 'Reproducir la presentación' : 'Pausar la presentación');
+      start();
+    });
+  }
+
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    hero.addEventListener('mouseenter', stop);
+    hero.addEventListener('mouseleave', start);
+  }
+
+  start();
+})();
+</script>
+
+<script src="../assets/kit/kit.js" data-site-root="/" defer></script>
+</body>
+</html>

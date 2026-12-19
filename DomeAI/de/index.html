@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dome AI — der native KI-Assistent für Windows</title>
+  <meta name="description" content="Dome AI ist der native Windows-Client für AI Agents; die Oberfläche wurde mit WinUI 3 und Windows App SDK neu geschrieben – schneller Start, geringer Ressourcenbedarf, Unterstützung für Streaming-Dialoge, visualisierte Toolaufrufe und die Verwaltung mehrerer Sitzungen.">
+  <link rel="canonical" href="https://liu7pro.github.io/DomeAI/de/">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dome AI — der native KI-Assistent für Windows">
+  <meta property="og:description" content="Der native Windows-Client für AI Agents. Basierend auf WinUI 3, per Doppelklick sofort startklar.">
+  <link rel="icon" href="../assets/img/app.ico" sizes="any">
+  <link rel="icon" href="../assets/img/icon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/logo.png">
+  <style>
+    html { background: #000; color-scheme: dark; }
+    html[data-theme="light"] { background: #fff; color-scheme: light; }
+    .page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000;
+      pointer-events: none;
+      animation: curtain-out 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+    html[data-theme="light"] .page-curtain { background: #fff; }
+    @keyframes curtain-out { to { opacity: 0; visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) { .page-curtain { display: none; } }
+  </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("domeos-theme-v2");
+        if (t !== "light" && t !== "dark") {
+          t =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=8">
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="../assets/css/liquid.css">
+  <link rel="stylesheet" href="../assets/css/nav.css?v=2">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <link rel="stylesheet" href="../assets/css/glass-finish.css?v=4">
+  <link rel="stylesheet" href="../assets/css/refine.css?v=2">
+<link rel="alternate" hreflang="zh-CN" href="https://liu7pro.github.io/DomeAI/">
+<link rel="alternate" hreflang="en" href="https://liu7pro.github.io/DomeAI/en/">
+<link rel="alternate" hreflang="ja" href="https://liu7pro.github.io/DomeAI/ja/">
+<link rel="alternate" hreflang="ko" href="https://liu7pro.github.io/DomeAI/ko/">
+<link rel="alternate" hreflang="es" href="https://liu7pro.github.io/DomeAI/es/">
+<link rel="alternate" hreflang="fr" href="https://liu7pro.github.io/DomeAI/fr/">
+<link rel="alternate" hreflang="de" href="https://liu7pro.github.io/DomeAI/de/">
+<link rel="alternate" hreflang="ru" href="https://liu7pro.github.io/DomeAI/ru/">
+<link rel="alternate" hreflang="zh-TW" href="https://liu7pro.github.io/DomeAI/zh-TW/">
+<link rel="alternate" hreflang="x-default" href="https://liu7pro.github.io/DomeAI/">
+<link rel="stylesheet" href="../assets/kit/kit.css">
+</head>
+<body class="home">
+
+  <div class="page-curtain" aria-hidden="true"></div>
+
+  <div class="bg-scene" aria-hidden="true">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+    <span class="grain"></span>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="header">
+    <nav class="nav glass" aria-label="Hauptnavigation">
+      <a class="brand" href="index.html" aria-label="Dome AI-Startseite">
+        <img class="mark" src="../assets/img/logo.png" alt="">
+        <span>Dome AI</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <span class="nav-hover" aria-hidden="true"></span>
+        <a href="#release">Version</a>
+        <a href="#features">Funktionen</a>
+        <a href="#preview">Oberfläche</a>
+        <a href="guide.html">Anleitung</a>
+        <a href="download.html">Download</a>
+        <a href="https://liu7pro.github.io/DomeOS-Team/de/">Über</a>
+        <a class="nav-privacy" href="https://liu7pro.github.io/DomeOS-Team/de/legal.html#ai" aria-label="Nutzungsbedingungen und Datenschutzerklärung">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.6-8 9.5C7.4 20.6 4 16.5 4 12V7l8-4z"/><path d="m9 12 2 2 4-4"/></svg>
+          Datenschutz
+        </a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Zwischen hellem und dunklem Design wechseln">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        </button>
+        <a class="pill pill-nav" href="#" data-link="download">Download</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-m">
+      <div class="hero-aura" aria-hidden="true"></div>
+
+      <div class="inner">
+        <a class="hero-pill" href="#" data-link="releases" target="_blank" rel="noopener">
+          <span class="hero-pill-dot" aria-hidden="true"></span>
+          <span class="hero-pill-ver" data-version>v4.0</span>
+          <span class="hero-pill-sep" aria-hidden="true"></span>
+          <span class="hero-pill-code" data-codename>DateofBirth</span>
+          <svg class="hero-pill-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <h1>Dome AI</h1>
+        <p class="sub">Der native KI-Assistent für Windows</p>
+        <p class="desc">
+          Der native Windows-Client für AI Agents, die Oberflächenschicht wurde mit WinUI 3 und Windows App SDK neu geschrieben.
+          Per Doppelklick sofort startklar, im Hintergrund dauerhaft nur wenige Dutzend MB.
+        </p>
+        <div class="actions">
+          <a class="pill pill-solid" href="#" data-link="download">Windows-Version herunterladen</a>
+          <a class="pill" href="guide.html">Zur Anleitung</a>
+        </div>
+        <p class="meta">
+          <span data-version>v4.0</span> “<span data-codename>DateofBirth</span>” ·
+          <span data-release-date>2026-11-21</span> · x64 ·
+          <span data-file-size>ca. 542 MB</span> ·
+          <a href="#" data-link="releases" target="_blank" rel="noopener">Ältere Versionen</a>
+        </p>
+        <div class="hero-badges" aria-label="Technologie-Stack">
+          <span>WinUI 3</span>
+          <span>.NET 9</span>
+          <span>Windows 10 / 11</span>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="m-shot reveal">
+          <div class="shot-bar">
+            <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="shot-title">Dome AI</span>
+            <span class="shot-controls" aria-hidden="true"><i></i><i></i><i class="x"></i></span>
+          </div>
+          <div class="shot-body">
+            <aside class="shot-side">
+              <div class="shot-search">Sitzungen durchsuchen</div>
+              <div class="shot-item active">Wochenbericht und Plan für nächste Woche aufbereiten</div>
+              <div class="shot-item">Erkläre dieses PowerShell-Skript</div>
+              <div class="shot-item">Besprechungsergebnisse suchen</div>
+              <div class="shot-item">Anmeldeablauf neu gestaltet</div>
+            </aside>
+            <div class="shot-main">
+              <div class="shot-msg user">
+                <span class="shot-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.2-3.6 3.7-5.3 6.5-5.3s5.3 1.7 6.5 5.3"/></svg></span>
+                <p>Fasse diesen Wochenbericht zu den wichtigsten Punkten zusammen und erstelle einen Plan für nächste Woche.</p>
+              </div>
+              <div class="shot-msg">
+                <span class="shot-avatar"><img src="../assets/img/logo.png" alt=""></span>
+                <div class="shot-reply">
+                  <span class="shot-tool">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg>
+                    Datei lesen · Wochenbericht.docx
+                    <i aria-hidden="true"></i>
+                  </span>
+                  <p>Gelesen <b>Wochenbericht.docx</b>, insgesamt 3 Arbeitspunkte.<br><b>Die wichtigsten Punkte dieser Woche</b><br>· Anmeldeablauf neu gestaltet, Fehlerrate auf 0.4% gesenkt<br>· Oberflächenprüfung abgeschlossen, 3 Interaktionsprobleme offen</p>
+                </div>
+              </div>
+              <div class="shot-composer">Nachricht eingeben oder per globalem Tastenkürzel aufrufen…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-section" id="release">
+      <div class="inner">
+        <div class="m-head">
+          <span class="eyebrow">Release</span>
+          <h2>Neueste Version</h2>
+          <p>Versionsinformationen werden automatisch von GitHub Releases synchronisiert; Größe und Downloadadresse des Installationspakets werden mit jeder Veröffentlichung aktualisiert.</p>
+          <a class="m-link" href="#" data-link="releases" target="_blank" rel="noopener">Alle Versionen ansehen</a>
+        </div>
+        <div class="m-release">
+          <div class="m-release-card">
+            <span class="eyebrow">Current release</span>
+            <div class="ver" data-version>v4.0</div>
+            <div class="code" data-codename>DateofBirth</div>
+            <div class="date" data-release-date>2026-11-21</div>
+
+            <dl class="specs">
+              <div><dt>Architektur</dt><dd>x64</dd></div>
+              <div><dt>System</dt><dd>Windows 10 1809+</dd></div>
+              <div><dt>Größe</dt><dd><span data-file-size>ca. 542 MB</span></dd></div>
+            </dl>
+
+            <a class="pill pill-solid" href="#" data-link="download">Installationspaket herunterladen</a>
+          </div>
+          <div class="m-notes">
+            <h3>Neuerungen im Update</h3>
+            <div data-release-notes>
+              <ul class="rn-list">
+                <li class="rn-item">Standardmodell und Toolaufruf-Kette aktualisiert</li>
+                <li class="rn-item">Speichernutzung bei langen Gesprächen optimiert</li>
+                <li class="rn-item">Mehrere Details der Oberfläche wurden korrigiert</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-section" id="features">
+      <div class="inner">
+        <div class="m-head">
+          <span class="eyebrow">Capabilities</span>
+          <h2>Kernfähigkeiten</h2>
+          <p>Mehr als ein Chatfenster. Sitzungen, Toolaufrufe und Code-Rendering laufen direkt auf dem Desktop.</p>
+        </div>
+        <div class="m-grid">
+          <div class="m-card">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5"/></svg>
+            </span>
+            <div class="m-body">
+              <h3>Natives WinUI 3</h3>
+              <p>Die Oberflächenschicht wurde mit nativem XAML neu geschrieben; Fenster, Steuerelemente und Eingabe sind systemnativ und entsprechen der Bildsprache von Windows 11.</p>
+            </div>
+          </div>
+          <div class="m-card">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-2.4z"/></svg>
+            </span>
+            <div class="m-body">
+              <h3>MCP-Toolaufrufe</h3>
+              <p>Toolaufrufe wie das Lesen und Schreiben von Dateien oder das Ausführen von Befehlen werden visualisiert, die Ergebnisse fließen direkt ins Gespräch zurück.</p>
+            </div>
+          </div>
+          <div class="m-card">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/><path d="m17 15 3 3-3 3"/></svg>
+            </span>
+            <div class="m-body">
+              <h3>Streaming-Dialoge</h3>
+              <p>Wortweise Ausgabe, jederzeit unterbrechbar – auch lange Antworten lassen sich schon während der Generierung lesen, ohne auf die vollständige Rückgabe zu warten.</p>
+            </div>
+          </div>
+          <div class="m-card">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+            </span>
+            <div class="m-body">
+              <h3>Dauerhaft im Hintergrund, mit geringem Ressourcenbedarf</h3>
+              <p>Nach dem Schließen des Fensters bleibt die App im Infobereich, ist per globalem Tastenkürzel jederzeit aufrufbar, und beim Wechsel zwischen Sitzungen geht kein Kontext verloren.</p>
+            </div>
+          </div>
+        </div>
+
+        <dl class="m-stats">
+          <div>
+            <dt>Kaltstart</dt>
+            <dd><span class="m-stat-num">Doppelklick </span><span class="m-stat-unit">sofort startklar</span></dd>
+            <p>Kein Ladebildschirm – das Fenster ist sofort bereit.</p>
+          </div>
+          <div>
+            <dt>Dauerhaft im Hintergrund</dt>
+            <dd><span class="m-stat-num">einige Dutzend </span><span class="m-stat-unit">MB</span></dd>
+            <p>Nach dem Schließen des Fensters bleibt die App im Infobereich und belegt keinen Platz im Vordergrund.</p>
+          </div>
+          <div>
+            <dt>Oberflächenschicht</dt>
+            <dd><span class="m-stat-num">WinUI</span><span class="m-stat-unit">3</span></dd>
+            <p>Natives XAML – kein Browser im Mantel einer App.</p>
+          </div>
+          <div>
+            <dt>Laufzeit</dt>
+            <dd><span class="m-stat-num">.NET</span><span class="m-stat-unit">9</span></dd>
+            <p>Native Pipeline auf Basis des Windows App SDK.</p>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="m-section" id="preview">
+      <div class="inner">
+        <div class="m-head">
+          <span class="eyebrow">Interface</span>
+          <h2>Details der Oberfläche</h2>
+          <p>Native Titelleiste, Mica-Material und eine Interaktion, die dem System entspricht.</p>
+        </div>
+        <div class="m-vig">
+          <article class="m-vig-card">
+            <div class="m-vig-art" aria-hidden="true">
+              <div class="vig-tool">
+                <span class="vig-tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg></span>
+                <span class="vig-tool-name">Datei lesen</span>
+                <span class="vig-tool-arg">Wochenbericht.docx</span>
+                <span class="vig-tool-state">Fertig</span>
+              </div>
+              <div class="vig-tool">
+                <span class="vig-tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l5 5-5 5M12 17h7"/></svg></span>
+                <span class="vig-tool-name">Befehl ausführen</span>
+                <span class="vig-tool-arg">git log --oneline</span>
+                <span class="vig-tool-state">Fertig</span>
+              </div>
+              <div class="vig-tool is-run">
+                <span class="vig-tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg></span>
+                <span class="vig-tool-name">Sitzungen durchsuchen</span>
+                <span class="vig-tool-arg">Anmeldeablauf</span>
+                <span class="vig-tool-state">Läuft</span>
+              </div>
+            </div>
+            <h3>Visualisierung der Toolaufrufe</h3>
+            <p>Jeder Schritt beim Lesen und Schreiben von Dateien und beim Ausführen von Befehlen wird im Gespräch offengelegt, die Ergebnisse fließen direkt zurück – kein Suchen in Protokollen.</p>
+          </article>
+
+          <article class="m-vig-card">
+            <div class="m-vig-art" aria-hidden="true">
+              <div class="vig-code">
+                <div class="vig-code-bar"><i></i><i></i><i></i><span>PowerShell</span></div>
+                <pre><code><span class="k">Get-ChildItem</span> <span class="p">-Path</span> <span class="s">.\logs</span> <span class="p">-Filter</span> <span class="s">*.log</span> |
+  <span class="k">Where-Object</span> { <span class="p">$_</span>.Length <span class="p">-gt</span> <span class="n">10MB</span> } |
+  <span class="k">Sort-Object</span> <span class="p">LastWriteTime</span> <span class="p">-Descending</span></code></pre>
+              </div>
+            </div>
+            <h3>Codeblock-Rendering</h3>
+            <p>Syntaxhervorhebung und Kopieren mit einem Klick – langer Code lässt sich auch in der Sprechblase waagerecht scrollen, ohne das Layout zu sprengen.</p>
+          </article>
+
+          <article class="m-vig-card">
+            <div class="m-vig-art" aria-hidden="true">
+              <div class="vig-sess">
+                <div class="vig-sess-row is-active">
+                  <span class="vig-sess-t">Wochenbericht und Plan für nächste Woche aufbereiten</span>
+                  <span class="vig-sess-m">gerade eben</span>
+                </div>
+                <div class="vig-sess-row">
+                  <span class="vig-sess-t">Erkläre dieses PowerShell-Skript</span>
+                  <span class="vig-sess-m">vor 2 Stunden</span>
+                </div>
+                <div class="vig-sess-row">
+                  <span class="vig-sess-t">Besprechungsergebnisse suchen</span>
+                  <span class="vig-sess-m">Gestern</span>
+                </div>
+              </div>
+            </div>
+            <h3>Verwaltung mehrerer Sitzungen</h3>
+            <p>Die Sitzungsliste links lässt sich jederzeit durchsuchen, Toolaufrufe und Dauer sind auf einen Blick erkennbar, und beim Wechsel geht kein Kontext verloren.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-section" id="details">
+      <div class="inner">
+        <div class="m-head">
+          <span class="eyebrow">Details</span>
+          <h2>Für den Desktop gemacht</h2>
+          <p>Von der Titelleisten-Optik bis zu den Tastenkürzeln – gestaltet nach den Nutzungsgewohnheiten von Windows.</p>
+        </div>
+        <div class="m-list">
+          <div class="m-row">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 14l5-4 4 3 4-5 5 6"/></svg>
+            </span>
+            <span class="m-row-title">Mica- / Acrylic-Material</span>
+            <span class="m-row-desc">Der Fensterhintergrund folgt dem Desktop, dunkles und helles Design passen sich automatisch an.</span>
+          </div>
+          <div class="m-row">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/></svg>
+            </span>
+            <span class="m-row-title">Native Titelleiste und Steuerelemente</span>
+            <span class="m-row-desc">Fenster verschieben, Andocken und Snap-Layouts sowie das Verhalten von Eingabemethoden entsprechen den System-Apps.</span>
+          </div>
+          <div class="m-row">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            </span>
+            <span class="m-row-title">Verwaltung mehrerer Sitzungen</span>
+            <span class="m-row-desc">Sitzungsliste links, Suchergebnisse, Toolaufrufe und Dauer auf einen Blick.</span>
+          </div>
+          <div class="m-row">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 4v9m0 0-3.5-3.5M12 13l3.5-3.5"/><path d="M5 17v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2"/></svg>
+            </span>
+            <span class="m-row-title">Automatische Updates</span>
+            <span class="m-row-desc">Nach Veröffentlichung einer neuen Version erscheint ein Hinweis in der App; Download und Installation erledigen Sie in einem Schritt.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-download" id="download">
+      <div class="inner">
+        <h2>Für die Zukunft gebaut, jetzt verfügbar</h2>
+        <p>Installationspaket herunterladen und per Doppelklick starten. Unterstützt Windows 10 / 11 (x64).</p>
+        <div class="actions">
+          <a class="pill pill-solid" href="#" data-link="download">Windows-Version herunterladen</a>
+          <a class="pill" href="#" data-link="releases" target="_blank" rel="noopener">GitHub Releases</a>
+        </div>
+        <p class="meta">
+          Aktuelle Version <span data-version>v4.0</span> · <span data-file-size>ca. 542 MB</span> ·
+          Erfordert Windows 10 1809 oder höher
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img class="mark" src="../assets/img/logo.png" alt="">
+          Dome AI
+        </a>
+        <p>Der native Windows-Client für AI Agents. Entwickelt mit WinUI 3 und Windows App SDK.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produkte</h4>
+        <a href="download.html">Download</a>
+        <a href="guide.html">Anleitung</a>
+        <a href="index.html#features">Funktionsmerkmale</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ressourcen</h4>
+        <a href="#" data-link="github" target="_blank" rel="noopener">GitHub-Repository</a>
+        <a href="#" data-link="releases" target="_blank" rel="noopener">Versionsveröffentlichungen</a>
+        <a href="#" data-link="issues" target="_blank" rel="noopener">Problemmeldungen</a>
+      </div>
+      <div class="footer-col">
+        <h4>Über</h4>
+        <a href="https://liu7pro.github.io/DomeOS-Team/de/about.html">Über das Team</a>
+        <a href="legal.html">Nutzungsbedingungen und Datenschutz</a>
+        <a href="download.html#requirements">Systemanforderungen</a>
+      </div>
+      <div class="footer-col">
+        <h4>Partnerlinks</h4>
+        <a href="https://liu7pro.github.io/FireflyOS/de/" target="_blank" rel="noopener">FireflyOS-Website</a>
+        <a href="https://cangqiong01.github.io/" target="_blank" rel="noopener">DomeOS Technology</a>
+        <a href="https://www.legspcpd.top/" target="_blank" rel="noopener">Blog von LegspCpd</a>
+        <a href="https://blog.szyiye.cn" target="_blank" rel="noopener">Blog von szyiye</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <a href="legal.html">Datenschutz</a>
+        <a href="legal.html">Nutzungsbedingungen</a>
+        <a href="https://liu7pro.github.io/DomeOS-Team/de/about.html">Marken</a>
+        <a href="https://liu7pro.github.io/DomeOS-Team/de/">© <span data-year>2026</span> DomeOS Team</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/js/config.js?v=7"></script>
+  <script src="../assets/js/main.js?v=8"></script>
+  <script src="../assets/js/glass.js"></script>
+<script src="../assets/kit/kit.js" data-site-root="/DomeAI/" defer></script>
+</body>
+</html>
