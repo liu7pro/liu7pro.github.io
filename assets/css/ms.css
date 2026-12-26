@@ -1101,3 +1101,24 @@ html[data-theme="dark"] .art-team {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ============================================================
+   产品卡片光效去除（2026-12-26 按用户要求）
+   「该选哪一个」等产品卡：无渐变光晕、无 Logo 投影、无悬停光晕
+   ============================================================ */
+.art-ai, .art-next, .art-fly, .art-team {
+  background: var(--bg-alt) !important;
+}
+html[data-theme="dark"] .art-ai,
+html[data-theme="dark"] .art-next,
+html[data-theme="dark"] .art-fly,
+html[data-theme="dark"] .art-team {
+  background: var(--bg-alt) !important;
+}
+.art .logo {
+  filter: none !important;
+}
+.card:hover {
+  box-shadow: none !important;
+}
