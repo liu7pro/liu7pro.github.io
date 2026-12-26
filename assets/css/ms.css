@@ -117,6 +117,12 @@ button {
   left: 12px;
 }
 
+/* Keep in-page targets clear of the sticky navigation bar. */
+#main,
+#software {
+  scroll-margin-top: calc(var(--nav-h) + 12px);
+}
+
 /* ============================================================
    顶部公告条（微软首页同款）
    ============================================================ */
@@ -513,7 +519,7 @@ html[data-theme="dark"] .btn-primary {
   background: var(--bg-alt);
 }
 
-/* Dome AI 窗口模拟 */
+/* DomeDuet 窗口模拟 */
 .chat {
   display: grid;
   grid-template-columns: 168px minmax(0, 1fr);

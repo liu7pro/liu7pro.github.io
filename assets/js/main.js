@@ -1,10 +1,10 @@
-/* Dome AI — 站点交互（无依赖） */
+/* DomeDuet — 站点交互（无依赖） */
 (function () {
   "use strict";
 
   var cfg = window.DOMEOS_CONFIG || {};
   var user = cfg.githubUser || "YOUR_GITHUB_USERNAME";
-  var repo = cfg.projectRepo || "DomeOS-AI";
+  var repo = cfg.projectRepo || "Dome-AI-Community";
   var repoBase = "https://github.com/" + user + "/" + repo;
   var releasesUrl = repoBase + "/releases";
 
@@ -439,7 +439,7 @@
         var desc =
           link.getAttribute("data-modal-desc") ||
           (isEn
-            ? "You are about to leave Dome AI. Continue?"
+            ? "You are about to leave DomeDuet. Continue?"
             : "即将跳转到外部站点，是否继续？");
         var action =
           link.getAttribute("data-modal-action") ||

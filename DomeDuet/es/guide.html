@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de uso — DomeDuet</title>
+  <meta name="description" content="Descarga e instalación de DomeDuet, configuración inicial, ubicación de los datos, compilación desde el código fuente y preguntas frecuentes.">
+  <link rel="canonical" href="https://liu7pro.github.io/DomeDuet/es/guide.html">
+  <meta name="theme-color" content="#0a0b0f">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../assets/img/app.ico" sizes="any">
+  <link rel="icon" href="../assets/img/icon-32.png" type="image/png">
+  <style>
+    html { background: #0a0b0f; color-scheme: dark; }
+    html[data-theme="light"] { background: #f7f8fa; color-scheme: light; }
+    .page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0a0b0f;
+      pointer-events: none;
+      animation: curtain-out 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+    html[data-theme="light"] .page-curtain { background: #f7f8fa; }
+    @keyframes curtain-out { to { opacity: 0; visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) { .page-curtain { display: none; } }
+  </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("domeos-theme-v2");
+        if (t !== "light" && t !== "dark") {
+          t =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=8">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="../assets/css/nav.css?v=2">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <link rel="stylesheet" href="../assets/css/glass-finish.css?v=4">
+<link rel="alternate" hreflang="zh-CN" href="https://liu7pro.github.io/DomeDuet/guide.html">
+<link rel="alternate" hreflang="en" href="https://liu7pro.github.io/DomeDuet/en/guide.html">
+<link rel="alternate" hreflang="ja" href="https://liu7pro.github.io/DomeDuet/ja/guide.html">
+<link rel="alternate" hreflang="ko" href="https://liu7pro.github.io/DomeDuet/ko/guide.html">
+<link rel="alternate" hreflang="es" href="https://liu7pro.github.io/DomeDuet/es/guide.html">
+<link rel="alternate" hreflang="fr" href="https://liu7pro.github.io/DomeDuet/fr/guide.html">
+<link rel="alternate" hreflang="de" href="https://liu7pro.github.io/DomeDuet/de/guide.html">
+<link rel="alternate" hreflang="ru" href="https://liu7pro.github.io/DomeDuet/ru/guide.html">
+<link rel="alternate" hreflang="zh-TW" href="https://liu7pro.github.io/DomeDuet/zh-TW/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://liu7pro.github.io/DomeDuet/guide.html">
+<link rel="stylesheet" href="../assets/kit/kit.css">
+</head>
+<body>
+
+  <div class="page-curtain" aria-hidden="true"></div>
+
+  <div class="bg-scene" aria-hidden="true">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+    <span class="grain"></span>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="header">
+    <div class="container nav glass">
+      <a class="brand" href="index.html" aria-label="Inicio de DomeDuet">
+        <img class="mark" src="../assets/img/logo.png" alt="">
+        <span>DomeDuet</span>
+        <span class="nav-version">v4.0</span>
+      </a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <nav class="nav-links" id="navLinks">
+        <span class="nav-hover" aria-hidden="true"></span>
+        <a href="index.html#features">Funciones</a>
+        <a href="guide.html">Guía de uso</a>
+        <a href="download.html">Descargar</a>
+        <a class="nav-privacy" href="https://liu7pro.github.io/DomeOS-Team/es/legal.html#ai" aria-label="Acuerdo de usuario y política de privacidad">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.6-8 9.5C7.4 20.6 4 16.5 4 12V7l8-4z"/><path d="m9 12 2 2 4-4"/></svg>
+          Privacidad
+        </a>
+        <a href="#" data-link="github" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar entre tema claro y oscuro">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="download.html">Descargar</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir el menú" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="crumbs"><a href="index.html">Inicio</a><span>/</span><span>Guía de uso</span></div>
+        <h1>Guía de uso</h1>
+        <p>Descarga, instalación y configuración inicial. Si tienes algún problema, consulta primero las preguntas frecuentes del final.</p>
+      </div>
+    </section>
+
+    <div class="container docs">
+      <aside class="docs-nav" aria-label="Índice">
+        <div class="group">Empezar a usar</div>
+        <a href="#overview">Resumen</a>
+        <a href="#requirements">Requisitos del sistema</a>
+        <a href="#install">Descarga e instalación</a>
+        <a href="#first-run">Primer inicio</a>
+        <div class="group">Uso</div>
+        <a href="#models">Servicios de modelos</a>
+        <a href="#usage">Sesiones y herramientas</a>
+        <a href="#data">Datos y migración</a>
+        <div class="group">Avanzado</div>
+        <a href="#build">Compilar desde el código fuente</a>
+        <a href="#faq">Preguntas frecuentes</a>
+      </aside>
+
+      <div class="docs-body">
+        <article class="docs-card" id="overview">
+          <h2>Resumen</h2>
+          <p>DomeDuet Agent es el cliente de escritorio de Windows para AI Agent. La versión actual se basa en <code>WinUI 3</code> y <code>Windows App SDK</code> reescrito de forma nativa, sustituyendo la canalización de renderizado web por XAML nativo.</p>
+          <p>Arranca más rápido y consume menos memoria; el material de la ventana, los controles y la forma de entrada son coherentes con Windows.</p>
+          <div class="note">
+            <span><strong>Versión:</strong><span data-version>v4.0</span> “<span data-codename>DateofBirth</span>”, publicado el <span data-release-date>2026-11-21</span>.</span>
+          </div>
+        </article>
+
+        <article class="docs-card" id="requirements" style="margin-top:16px">
+          <h2>Requisitos del sistema</h2>
+          <table class="stack-table">
+            <thead>
+              <tr><th>Proyecto</th><th>Requisitos</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sistema operativo</td><td>Windows 10 1809 (17763) o posterior, o Windows 11</td></tr>
+              <tr><td>Arquitectura</td><td>x64</td></tr>
+              <tr><td>Espacio en disco</td><td>Paquete de instalación <span data-file-size>unos 526 MB</span>, y además hay que reservar espacio para la aplicación y los datos</td></tr>
+              <tr><td>Red</td><td>Para usar servicios de modelos en la nube es necesario poder acceder a la interfaz correspondiente</td></tr>
+              <tr><td>Biblioteca de ejecución</td><td>Windows App Runtime 1.7 o posterior (si el paquete de instalación no lo incluye)</td></tr>
+            </tbody>
+          </table>
+          <p>Todo está adaptado para pantallas de alto DPI, varios monitores y gestos del panel táctil.</p>
+        </article>
+
+        <article class="docs-card" id="install" style="margin-top:16px">
+          <h2>Descarga e instalación</h2>
+          <ol>
+            <li>En <a href="download.html">Página de descargas</a> o <a href="#" data-link="releases" target="_blank" rel="noopener">Releases</a> Obtener el último paquete de instalación <code>DomeOS-AI-Setup.exe</code>;</li>
+            <li>Haz doble clic en el instalador y sigue las instrucciones para completar la instalación;</li>
+            <li>Si aparece el aviso de SmartScreen, elige «Más información → Ejecutar de todos modos»;</li>
+            <li>Cuando termine la instalación, inicia la aplicación desde el menú Inicio o desde el acceso directo del escritorio.</li>
+          </ol>
+          <p>Para actualizar, basta con ejecutar el paquete de instalación de la nueva versión y sobrescribir la instalación; las sesiones y la configuración se conservan.</p>
+        </article>
+
+        <article class="docs-card" id="first-run" style="margin-top:16px">
+          <h2>Primer inicio</h2>
+          <ol>
+            <li>Inicia la aplicación y elige el tema de la interfaz (seguir al sistema / claro / oscuro);</li>
+            <li>Entra en «Configuración → Servicios de modelos» y añade un proveedor;</li>
+            <li>Elige el modelo predeterminado y haz clic en probar la conexión para confirmar que funciona;</li>
+            <li>Vuelve a la interfaz principal y crea una sesión nueva para empezar a conversar.</li>
+          </ol>
+          <div class="note">
+            <span><strong>Nota:</strong> Si no tienes una clave de API en la nube, puedes conectar Ollama en tu equipo y el modelo se ejecutará localmente.</span>
+          </div>
+        </article>
+
+        <article class="docs-card" id="models" style="margin-top:16px">
+          <h2>Servicios de modelos</h2>
+          <p>La aplicación incluye preajustes para varios proveedores y también admite interfaces totalmente personalizadas:</p>
+          <ul>
+            <li><strong>Proveedores preconfigurados</strong>: OpenAI, Anthropic, Google Gemini, así como Ollama y las interfaces compatibles con OpenAI;</li>
+            <li><strong>Configuración personalizada</strong>: se pueden indicar la Base URL, el protocolo y el nombre del modelo;</li>
+            <li><strong>Varios servicios a la vez</strong>: cada tarea puede usar un modelo distinto y se puede cambiar en cualquier momento.</li>
+          </ul>
+          <pre><code># Ejemplo local de Ollama
+Dirección de la interfaz: http://127.0.0.1:11434
+Nombre del modelo: llama3.1
+API Key: dejar en blanco</code></pre>
+          <p>Si falla la conexión, comprueba por orden si la dirección de la interfaz está completa, si la red es accesible, si la clave es válida y si el modelo está activado.</p>
+        </article>
+
+        <article class="docs-card" id="usage" style="margin-top:16px">
+          <h2>Sesiones y herramientas</h2>
+          <ul>
+            <li><strong>Gestión de varias sesiones</strong>: crear, renombrar, buscar y archivar las sesiones históricas;</li>
+            <li><strong>Llamadas a herramientas</strong>: cada paso de razonamiento y de llamada del Agent se muestra de forma estructurada, y las operaciones sensibles requieren confirmación;</li>
+            <li><strong>Código y fórmulas</strong>: los bloques de código se resaltan y se pueden copiar con un clic, y Markdown y las fórmulas matemáticas se renderizan por completo;</li>
+            <li><strong>Residente en la bandeja del sistema</strong>: tras cerrar la ventana principal sigue ejecutándose en la bandeja del sistema y se puede invocar con un atajo global.</li>
+          </ul>
+          <div class="note">
+            <span><strong>Nota:</strong> Los atajos se pueden consultar y modificar en la configuración; si entran en conflicto con el sistema o con otro programa, la aplicación lo indica.</span>
+          </div>
+        </article>
+
+        <article class="docs-card" id="data" style="margin-top:16px">
+          <h2>Datos y migración</h2>
+          <p>La configuración y las sesiones se guardan en:</p>
+          <pre><code>%LOCALAPPDATA%\DomeOS</code></pre>
+          <ul>
+            <li>Para migrar a un equipo nuevo, copia ese directorio y conservarás las sesiones y la configuración;</li>
+            <li>Al desinstalar, elimina la aplicación y el directorio mencionado para limpiarlo todo;</li>
+            <li>El contenido de la conversación solo se envía al proveedor elegido al solicitar el modelo; no pasa por servidores intermediarios.</li>
+          </ul>
+          <p>Ten en cuenta también la política de privacidad del proveedor de modelos que utilices.</p>
+        </article>
+
+        <article class="docs-card" id="build" style="margin-top:16px">
+          <h2>Compilar desde el código fuente</h2>
+          <p>Se necesita el siguiente entorno:</p>
+          <table class="stack-table">
+            <thead><tr><th>Dependencias</th><th>Versión</th></tr></thead>
+            <tbody>
+              <tr><td>Windows</td><td>10 1809 (17763) o posterior</td></tr>
+              <tr><td>.NET SDK</td><td>9.0+</td></tr>
+              <tr><td>Visual Studio 2022</td><td>17.10 o posterior, con la carga de trabajo «Desarrollo de aplicaciones de Windows»</td></tr>
+              <tr><td>Windows App SDK</td><td>1.7+</td></tr>
+            </tbody>
+          </table>
+          <pre><code>git clone https://github.com/liu7pro/Dome-AI-Community.git
+cd Dome-AI-Community
+
+dotnet restore
+dotnet build -c Release
+dotnet run --project src/DomeOS</code></pre>
+        </article>
+
+        <article class="docs-card" id="faq" style="margin-top:16px">
+          <h2>Preguntas frecuentes</h2>
+
+          <h3>Durante la instalación aparece un aviso de que no es de confianza</h3>
+          <p>Este es el aviso habitual de Windows SmartScreen para las aplicaciones que no se distribuyen de forma amplia. Cuando te asegures de que la fuente es fiable, elige «Más información → Ejecutar de todos modos».</p>
+
+          <h3>Error al iniciar o aviso de que falta la biblioteca de tiempo de ejecución</h3>
+          <p>Comprueba que la versión del sistema cumple los requisitos e instala <code>Windows App Runtime 1.7+</code> y vuelve a intentarlo. Si sigue fallando, prueba a ejecutarlo una vez como administrador.</p>
+
+          <h3>Error de conexión con el modelo</h3>
+          <p>Comprueba la dirección de la interfaz, el proxy de red, la API Key y el nombre del modelo. Si usas Ollama, asegúrate de que el servicio local está en marcha y de que el puerto no está ocupado.</p>
+
+          <h3>Dónde se guardan los datos</h3>
+          <p>Por defecto se encuentra en <code>%LOCALAPPDATA%\DomeOS</code>. Puedes consultar la ruta exacta en la configuración o copiarla entera para hacer una copia de seguridad al migrar.</p>
+
+          <h3>Cómo informar de un problema</h3>
+          <p>Describe en <a href="#" data-link="issues" target="_blank" rel="noopener">GitHub Issues</a> indica los pasos para reproducirlo, la versión del sistema y los registros pertinentes.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img class="mark" src="../assets/img/logo.png" alt="">
+          DomeDuet
+        </a>
+        <p>Cliente nativo de Windows para AI Agent. Creado con WinUI 3 y Windows App SDK.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Productos</h4>
+        <a href="download.html">Descargar</a>
+        <a href="guide.html">Guía de uso</a>
+        <a href="index.html#features">Funciones y características</a>
+      </div>
+      <div class="footer-col">
+        <h4>Recursos</h4>
+        <a href="#" data-link="github" target="_blank" rel="noopener">Repositorio de GitHub</a>
+        <a href="#" data-link="releases" target="_blank" rel="noopener">Publicación de versiones</a>
+        <a href="#" data-link="issues" target="_blank" rel="noopener">Comentarios sobre problemas</a>
+      </div>
+      <div class="footer-col">
+        <h4>Acerca de</h4>
+        <a href="https://liu7pro.github.io/DomeOS-Team/es/about.html">Sobre el equipo</a>
+        <a href="legal.html">Acuerdo de usuario y privacidad</a>
+        <a href="download.html#requirements">Requisitos del sistema</a>
+      </div>
+      <div class="footer-col">
+        <h4>Enlaces de amistad</h4>
+        <a href="https://liu7pro.github.io/FireflyOS/es/" target="_blank" rel="noopener">Sitio web oficial de FireflyOS</a>
+        <a href="https://cangqiong01.github.io/" target="_blank" rel="noopener">DomeOS Technology</a>
+        <a href="https://www.legspcpd.top/" target="_blank" rel="noopener">Blog de LegspCpd</a>
+        <a href="https://blog.szyiye.cn" target="_blank" rel="noopener">Blog de szyiye</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <a href="legal.html">Privacidad</a>
+        <a href="legal.html">Condiciones de uso</a>
+        <a href="https://liu7pro.github.io/DomeOS-Team/es/about.html">Marcas</a>
+        <a href="https://liu7pro.github.io/DomeOS-Team/es/">© <span data-year>2026</span> DomeOS Team</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/js/config.js?v=7"></script>
+  <script src="../assets/js/main.js?v=8"></script>
+  <script src="../assets/js/glass.js"></script>
+<script src="../assets/kit/kit.js" data-site-root="/DomeDuet/" defer></script>
+</body>
+</html>

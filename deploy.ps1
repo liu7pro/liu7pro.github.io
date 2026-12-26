@@ -1,5 +1,5 @@
 <#
-  DomeOS AI — GitHub Pages 一键部署脚本
+  DomeDuet — GitHub Pages 一键部署脚本
   用法：.\deploy.ps1 -GitHubUser 你的用户名
 
   前置条件：
@@ -40,7 +40,7 @@ git config user.name $GitHubUser
 git config user.email "$GitHubUser@users.noreply.github.com"
 
 git add .
-git commit -m "deploy: initialize DomeOS AI Pages site" 2>$null
+git commit -m "deploy: initialize DomeDuet Pages site" 2>$null
 Write-Host "[3/4] 已提交本地变更"
 
 # ---------- 3. 推送 ----------

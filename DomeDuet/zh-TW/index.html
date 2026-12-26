@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DomeDuet — 為 Windows 打造的原生 AI 助手</title>
+  <meta name="description" content="DomeDuet 是 AI Agent 的 Windows 原生用戶端，介面基於 WinUI 3 與 Windows App SDK 重寫，啟動快、佔用低，支援串流對話、工具調用視覺化與多工作階段管理。">
+  <link rel="canonical" href="https://liu7pro.github.io/DomeDuet/zh-TW/">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DomeDuet — 為 Windows 打造的原生 AI 助手">
+  <meta property="og:description" content="AI Agent 的 Windows 原生用戶端。基於 WinUI 3，雙擊即開。">
+  <link rel="icon" href="../assets/img/app.ico" sizes="any">
+  <link rel="icon" href="../assets/img/icon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/logo.png">
+  <style>
+    html { background: #000; color-scheme: dark; }
+    html[data-theme="light"] { background: #fff; color-scheme: light; }
+    .page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000;
+      pointer-events: none;
+      animation: curtain-out 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+    html[data-theme="light"] .page-curtain { background: #fff; }
+    @keyframes curtain-out { to { opacity: 0; visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) { .page-curtain { display: none; } }
+  </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("domeos-theme-v2");
+        if (t !== "light" && t !== "dark") {
+          t =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=8">
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="../assets/css/liquid.css">
+  <link rel="stylesheet" href="../assets/css/nav.css?v=2">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <link rel="stylesheet" href="../assets/css/glass-finish.css?v=4">
+  <link rel="stylesheet" href="../assets/css/refine.css?v=2">
+<link rel="alternate" hreflang="zh-CN" href="https://liu7pro.github.io/DomeDuet/">
+<link rel="alternate" hreflang="en" href="https://liu7pro.github.io/DomeDuet/en/">
+<link rel="alternate" hreflang="ja" href="https://liu7pro.github.io/DomeDuet/ja/">
+<link rel="alternate" hreflang="ko" href="https://liu7pro.github.io/DomeDuet/ko/">
+<link rel="alternate" hreflang="es" href="https://liu7pro.github.io/DomeDuet/es/">
+<link rel="alternate" hreflang="fr" href="https://liu7pro.github.io/DomeDuet/fr/">
+<link rel="alternate" hreflang="de" href="https://liu7pro.github.io/DomeDuet/de/">
+<link rel="alternate" hreflang="ru" href="https://liu7pro.github.io/DomeDuet/ru/">
+<link rel="alternate" hreflang="zh-TW" href="https://liu7pro.github.io/DomeDuet/zh-TW/">
+<link rel="alternate" hreflang="x-default" href="https://liu7pro.github.io/DomeDuet/">
+<link rel="stylesheet" href="../assets/kit/kit.css">
+</head>
+<body class="home">
+
+  <div class="page-curtain" aria-hidden="true"></div>
+
+  <div class="bg-scene" aria-hidden="true">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+    <span class="grain"></span>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="header">
+    <nav class="nav glass" aria-label="主導覽">
+      <a class="brand" href="index.html" aria-label="DomeDuet 首頁">
+        <img class="mark" src="../assets/img/logo.png" alt="">
+        <span>DomeDuet</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <span class="nav-hover" aria-hidden="true"></span>
+        <a href="#release">版本</a>
+        <a href="#features">功能</a>
+        <a href="#preview">介面</a>
+        <a href="guide.html">指南</a>
+        <a href="download.html">下載</a>
+        <a href="https://liu7pro.github.io/DomeOS-Team/zh-TW/">關於</a>
+        <a class="nav-privacy" href="https://liu7pro.github.io/DomeOS-Team/zh-TW/legal.html#ai" aria-label="使用者協議與隱私權政策">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.6-8 9.5C7.4 20.6 4 16.5 4 12V7l8-4z"/><path d="m9 12 2 2 4-4"/></svg>
+          隱私權
+        </a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切換明暗主題">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        </button>
+        <a class="pill pill-nav" href="#" data-link="download">下載</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="開啟選單" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-m">
+      <div class="hero-aura" aria-hidden="true"></div>
+
+      <div class="inner">
+        <a class="hero-pill" href="#" data-link="releases" target="_blank" rel="noopener">
+          <span class="hero-pill-dot" aria-hidden="true"></span>
+          <span class="hero-pill-ver" data-version>v4.0</span>
+          <span class="hero-pill-sep" aria-hidden="true"></span>
+          <span class="hero-pill-code" data-codename>DateofBirth</span>
+          <svg class="hero-pill-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <h1>DomeDuet</h1>
+        <p class="sub">為 Windows 打造的原生 AI 助手</p>
+        <p class="desc">
+          AI Agent 的 Windows 原生用戶端，介面層用 WinUI 3 與 Windows App SDK 重寫。
+          雙擊即開，背景常駐只佔幾十 MB。
+        </p>
+        <div class="actions">
+          <a class="pill pill-solid" href="#" data-link="download">下載 Windows 版</a>
+          <a class="pill" href="guide.html">查看使用指南</a>
+        </div>
+        <p class="meta">
+          <span data-version>v4.0</span> “<span data-codename>DateofBirth</span>” ·
+          <span data-release-date>2026-11-21</span> · x64 ·
+          <span data-file-size>約 542 MB</span> ·
+          <a href="#" data-link="releases" target="_blank" rel="noopener">歷史版本</a>
+        </p>
+        <div class="hero-badges" aria-label="技術堆疊">
+          <span>WinUI 3</span>
+          <span>.NET 9</span>
+          <span>Windows 10 / 11</span>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="m-shot reveal">
+          <div class="shot-bar">
+            <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="shot-title">DomeDuet</span>
+            <span class="shot-controls" aria-hidden="true"><i></i><i></i><i class="x"></i></span>
+          </div>
+          <div class="shot-body">
+            <aside class="shot-side">
+              <div class="shot-search">搜尋工作階段</div>
+              <div class="shot-item active">整理週報與下週計畫</div>
+              <div class="shot-item">解釋這段 PowerShell</div>
+              <div class="shot-item">查找會議結論</div>
+              <div class="shot-item">重構登入流程</div>
+            </aside>
+            <div class="shot-main">
+              <div class="shot-msg user">
+                <span class="shot-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.2-3.6 3.7-5.3 6.5-5.3s5.3 1.7 6.5 5.3"/></svg></span>
+                <p>幫我把這份週報整理成要點，再列一個下週計畫。</p>
+              </div>
+              <div class="shot-msg">
+                <span class="shot-avatar"><img src="../assets/img/logo.png" alt=""></span>
+                <div class="shot-reply">
+                  <span class="shot-tool">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg>
+                    讀取檔案 · 週報.docx
+                    <i aria-hidden="true"></i>
+                  </span>
+                  <p>已讀取 <b>週報.docx</b>，共 3 個工作項目。<br><b>本週要點</b><br>· 完成登入流程重構，異常率降至 0.4%<br>· 介面走查完成，遺留 3 個互動問題</p>
+                </div>
+              </div>
+              <div class="shot-composer">輸入訊息，或按全域快捷鍵喚起…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-section" id="release">
+      <div class="inner">
+        <div class="m-head">
+          <span class="eyebrow">Release</span>
+          <h2>最新版本</h2>
+          <p>版本資訊自動同步自 GitHub Releases，安裝套件體積與下載位址隨發布即時更新。</p>
+          <a class="m-link" href="#" data-link="releases" target="_blank" rel="noopener">查看全部版本</a>
+        </div>
+        <div class="m-release">
+          <div class="m-release-card">
+            <span class="eyebrow">Current release</span>
+            <div class="ver" data-version>v4.0</div>
+            <div class="code" data-codename>DateofBirth</div>
+            <div class="date" data-release-date>2026-11-21</div>
+
+            <dl class="specs">
+              <div><dt>架構</dt><dd>x64</dd></div>
+              <div><dt>系統</dt><dd>Windows 10 1809+</dd></div>
+              <div><dt>體積</dt><dd><span data-file-size>約 542 MB</span></dd></div>
+            </dl>
+
+            <a class="pill pill-solid" href="#" data-link="download">下載安裝套件</a>
+          </div>
+          <div class="m-notes">
+            <h3>更新要點</h3>
+            <div data-release-notes>
+              <ul class="rn-list">
+                <li class="rn-item">預設模型與工具調用鏈路更新</li>
+                <li class="rn-item">最佳化長對話下的記憶體佔用</li>
+                <li class="rn-item">修復若干介面細節問題</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-section" id="features">
+      <div class="inner">
+        <div class="m-head">
+          <span class="eyebrow">Capabilities</span>
+          <h2>核心能力</h2>
+          <p>不只是聊天視窗。工作階段、工具調用與程式碼渲染都在桌面端完成。</p>
+        </div>
+        <div class="m-grid">
+          <div class="m-card">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5"/></svg>
+            </span>
+            <div class="m-body">
+              <h3>原生 WinUI 3</h3>
+              <p>介面層用原生 XAML 重寫，視窗、控制項與輸入都是系統原生，與 Windows 11 視覺語言一致。</p>
+            </div>
+          </div>
+          <div class="m-card">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-2.4z"/></svg>
+            </span>
+            <div class="m-body">
+              <h3>MCP 工具調用</h3>
+              <p>檔案讀寫、命令執行等工具調用過程視覺化，結果直接回填到對話裡。</p>
+            </div>
+          </div>
+          <div class="m-card">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/><path d="m17 15 3 3-3 3"/></svg>
+            </span>
+            <div class="m-body">
+              <h3>串流對話</h3>
+              <p>逐字輸出、隨時中斷，長回答也能邊生成邊閱讀，不用等待整段返回。</p>
+            </div>
+          </div>
+          <div class="m-card">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+            </span>
+            <div class="m-body">
+              <h3>低佔用常駐</h3>
+              <p>關閉視窗後駐留系統匣，全域快捷鍵隨時喚起，多工作階段切換不丟失上下文。</p>
+            </div>
+          </div>
+        </div>
+
+        <dl class="m-stats">
+          <div>
+            <dt>冷啟動</dt>
+            <dd><span class="m-stat-num">雙擊</span><span class="m-stat-unit">即開</span></dd>
+            <p>無載入畫面，視窗直接就緒。</p>
+          </div>
+          <div>
+            <dt>背景常駐</dt>
+            <dd><span class="m-stat-num">幾十</span><span class="m-stat-unit">MB</span></dd>
+            <p>關閉視窗後駐留系統匣，不佔前景。</p>
+          </div>
+          <div>
+            <dt>介面層</dt>
+            <dd><span class="m-stat-num">WinUI</span><span class="m-stat-unit">3</span></dd>
+            <p>原生 XAML，不是套殼瀏覽器。</p>
+          </div>
+          <div>
+            <dt>執行階段</dt>
+            <dd><span class="m-stat-num">.NET</span><span class="m-stat-unit">9</span></dd>
+            <p>Windows App SDK 原生管線。</p>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="m-section" id="preview">
+      <div class="inner">
+        <div class="m-head">
+          <span class="eyebrow">Interface</span>
+          <h2>介面細節</h2>
+          <p>原生標題列、Mica 材質與系統一致的互動。</p>
+        </div>
+        <div class="m-vig">
+          <article class="m-vig-card">
+            <div class="m-vig-art" aria-hidden="true">
+              <div class="vig-tool">
+                <span class="vig-tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg></span>
+                <span class="vig-tool-name">讀取檔案</span>
+                <span class="vig-tool-arg">週報.docx</span>
+                <span class="vig-tool-state">完成</span>
+              </div>
+              <div class="vig-tool">
+                <span class="vig-tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l5 5-5 5M12 17h7"/></svg></span>
+                <span class="vig-tool-name">執行命令</span>
+                <span class="vig-tool-arg">git log --oneline</span>
+                <span class="vig-tool-state">完成</span>
+              </div>
+              <div class="vig-tool is-run">
+                <span class="vig-tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg></span>
+                <span class="vig-tool-name">搜尋工作階段</span>
+                <span class="vig-tool-arg">登入流程</span>
+                <span class="vig-tool-state">執行中</span>
+              </div>
+            </div>
+            <h3>工具調用視覺化</h3>
+            <p>檔案讀寫、命令執行的每一步都攤開在對話裡，結果直接回填，不用翻日誌。</p>
+          </article>
+
+          <article class="m-vig-card">
+            <div class="m-vig-art" aria-hidden="true">
+              <div class="vig-code">
+                <div class="vig-code-bar"><i></i><i></i><i></i><span>PowerShell</span></div>
+                <pre><code><span class="k">Get-ChildItem</span> <span class="p">-Path</span> <span class="s">.\logs</span> <span class="p">-Filter</span> <span class="s">*.log</span> |
+  <span class="k">Where-Object</span> { <span class="p">$_</span>.Length <span class="p">-gt</span> <span class="n">10MB</span> } |
+  <span class="k">Sort-Object</span> <span class="p">LastWriteTime</span> <span class="p">-Descending</span></code></pre>
+              </div>
+            </div>
+            <h3>程式碼區塊渲染</h3>
+            <p>語法高亮、一鍵複製，長程式碼在氣泡裡也能橫向捲動，不撐破版面配置。</p>
+          </article>
+
+          <article class="m-vig-card">
+            <div class="m-vig-art" aria-hidden="true">
+              <div class="vig-sess">
+                <div class="vig-sess-row is-active">
+                  <span class="vig-sess-t">整理週報與下週計畫</span>
+                  <span class="vig-sess-m">剛剛</span>
+                </div>
+                <div class="vig-sess-row">
+                  <span class="vig-sess-t">解釋這段 PowerShell</span>
+                  <span class="vig-sess-m">2 小時前</span>
+                </div>
+                <div class="vig-sess-row">
+                  <span class="vig-sess-t">查找會議結論</span>
+                  <span class="vig-sess-m">昨天</span>
+                </div>
+              </div>
+            </div>
+            <h3>多工作階段管理</h3>
+            <p>左側工作階段列表隨時搜尋，工具調用與耗時一目了然，切換不丟失上下文。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-section" id="details">
+      <div class="inner">
+        <div class="m-head">
+          <span class="eyebrow">Details</span>
+          <h2>為桌面而生</h2>
+          <p>從標題列材質到快捷鍵，按照 Windows 的使用習慣設計。</p>
+        </div>
+        <div class="m-list">
+          <div class="m-row">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 14l5-4 4 3 4-5 5 6"/></svg>
+            </span>
+            <span class="m-row-title">Mica / Acrylic 材質</span>
+            <span class="m-row-desc">視窗背景跟隨桌面，深色與淺色主題自動調整。</span>
+          </div>
+          <div class="m-row">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/></svg>
+            </span>
+            <span class="m-row-title">原生標題列與控制項</span>
+            <span class="m-row-desc">視窗拖曳、貼邊分屏、輸入法行為與系統應用程式一致。</span>
+          </div>
+          <div class="m-row">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            </span>
+            <span class="m-row-title">多工作階段管理</span>
+            <span class="m-row-desc">左側工作階段列表，搜尋結果、工具調用與耗時一目了然。</span>
+          </div>
+          <div class="m-row">
+            <span class="m-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 4v9m0 0-3.5-3.5M12 13l3.5-3.5"/><path d="M5 17v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2"/></svg>
+            </span>
+            <span class="m-row-title">自動更新</span>
+            <span class="m-row-desc">新版本發布後應用程式內提示，下載安裝一步完成。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-download" id="download">
+      <div class="inner">
+        <h2>為未來而生，現已可用</h2>
+        <p>下載安裝套件，雙擊即可開始。支援 Windows 10 / 11（x64）。</p>
+        <div class="actions">
+          <a class="pill pill-solid" href="#" data-link="download">下載 Windows 版</a>
+          <a class="pill" href="#" data-link="releases" target="_blank" rel="noopener">GitHub Releases</a>
+        </div>
+        <p class="meta">
+          目前版本 <span data-version>v4.0</span> · <span data-file-size>約 542 MB</span> ·
+          需要 Windows 10 1809 或更高版本
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img class="mark" src="../assets/img/logo.png" alt="">
+          DomeDuet
+        </a>
+        <p>AI Agent 的 Windows 原生用戶端。基於 WinUI 3 與 Windows App SDK 建置。</p>
+      </div>
+      <div class="footer-col">
+        <h4>產品</h4>
+        <a href="download.html">下載</a>
+        <a href="guide.html">使用指南</a>
+        <a href="index.html#features">功能特性</a>
+      </div>
+      <div class="footer-col">
+        <h4>資源</h4>
+        <a href="#" data-link="github" target="_blank" rel="noopener">GitHub 儲存庫</a>
+        <a href="#" data-link="releases" target="_blank" rel="noopener">版本發布</a>
+        <a href="#" data-link="issues" target="_blank" rel="noopener">問題回饋</a>
+      </div>
+      <div class="footer-col">
+        <h4>關於</h4>
+        <a href="https://liu7pro.github.io/DomeOS-Team/zh-TW/about.html">關於團隊</a>
+        <a href="legal.html">使用者協議與隱私權</a>
+        <a href="download.html#requirements">系統要求</a>
+      </div>
+      <div class="footer-col">
+        <h4>友情連結</h4>
+        <a href="https://liu7pro.github.io/FireflyOS/zh-TW/" target="_blank" rel="noopener">FireflyOS 官網</a>
+        <a href="https://cangqiong01.github.io/" target="_blank" rel="noopener">DomeOS Technology</a>
+        <a href="https://www.legspcpd.top/" target="_blank" rel="noopener">LegspCpd 的部落格</a>
+        <a href="https://blog.szyiye.cn" target="_blank" rel="noopener">szyiye 的部落格</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <a href="legal.html">隱私權</a>
+        <a href="legal.html">使用條款</a>
+        <a href="https://liu7pro.github.io/DomeOS-Team/zh-TW/about.html">商標</a>
+        <a href="https://liu7pro.github.io/DomeOS-Team/zh-TW/">© <span data-year>2026</span> DomeOS Team</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/js/config.js?v=7"></script>
+  <script src="../assets/js/main.js?v=8"></script>
+  <script src="../assets/js/glass.js"></script>
+<script src="../assets/kit/kit.js" data-site-root="/DomeDuet/" defer></script>
+</body>
+</html>

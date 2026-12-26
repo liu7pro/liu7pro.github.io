@@ -1,12 +1,12 @@
 /* ============================================================
-   Dome AI 站点配置
+   DomeDuet 站点配置
    所有链接、版本号、文件名集中在这里，改一处全站生效。
    ============================================================ */
 
 window.DOMEOS_CONFIG = {
   // GitHub
   githubUser: "liu7pro",
-  projectRepo: "DomeOS-AI-Agent-with-WinUI-3",
+  projectRepo: "Dome-AI-Community",
 
   // 版本信息（静态兜底；页面会优先读取 assets/data/release.json）
   version: "v4.0",
@@ -17,7 +17,7 @@ window.DOMEOS_CONFIG = {
 
   // 安装包直链（留空则跳转到 Releases 页面）
   downloadUrl:
-    "https://github.com/liu7pro/DomeOS-AI-Agent-with-WinUI-3/releases/download/DateofBirth/DomeOS-AI-Setup-4.0.exe",
+    "https://github.com/liu7pro/Dome-AI-Community/releases/download/DateofBirth/DomeOS-AI-Setup-4.0.exe",
 
   // 音乐播放器（在线列表来自 assets/audio/playlist.json）
   music: {

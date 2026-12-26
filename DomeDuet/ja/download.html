@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダウンロード — DomeDuet</title>
+  <meta name="description" content="DomeDuet Windows クライアント v4.0 をダウンロード。Windows 10 1809 以降に対応。">
+  <link rel="canonical" href="https://liu7pro.github.io/DomeDuet/ja/download.html">
+  <meta name="theme-color" content="#0a0b0f">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="../assets/img/app.ico" sizes="any">
+  <link rel="icon" href="../assets/img/icon-32.png" type="image/png">
+  <style>
+    html { background: #0a0b0f; color-scheme: dark; }
+    html[data-theme="light"] { background: #f7f8fa; color-scheme: light; }
+    .page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0a0b0f;
+      pointer-events: none;
+      animation: curtain-out 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+    html[data-theme="light"] .page-curtain { background: #f7f8fa; }
+    @keyframes curtain-out { to { opacity: 0; visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) { .page-curtain { display: none; } }
+  </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("domeos-theme-v2");
+        if (t !== "light" && t !== "dark") {
+          t =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=8">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="../assets/css/nav.css?v=2">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <link rel="stylesheet" href="../assets/css/glass-finish.css?v=4">
+<link rel="alternate" hreflang="zh-CN" href="https://liu7pro.github.io/DomeDuet/download.html">
+<link rel="alternate" hreflang="en" href="https://liu7pro.github.io/DomeDuet/en/download.html">
+<link rel="alternate" hreflang="ja" href="https://liu7pro.github.io/DomeDuet/ja/download.html">
+<link rel="alternate" hreflang="ko" href="https://liu7pro.github.io/DomeDuet/ko/download.html">
+<link rel="alternate" hreflang="es" href="https://liu7pro.github.io/DomeDuet/es/download.html">
+<link rel="alternate" hreflang="fr" href="https://liu7pro.github.io/DomeDuet/fr/download.html">
+<link rel="alternate" hreflang="de" href="https://liu7pro.github.io/DomeDuet/de/download.html">
+<link rel="alternate" hreflang="ru" href="https://liu7pro.github.io/DomeDuet/ru/download.html">
+<link rel="alternate" hreflang="zh-TW" href="https://liu7pro.github.io/DomeDuet/zh-TW/download.html">
+<link rel="alternate" hreflang="x-default" href="https://liu7pro.github.io/DomeDuet/download.html">
+<link rel="stylesheet" href="../assets/kit/kit.css">
+</head>
+<body>
+
+  <div class="page-curtain" aria-hidden="true"></div>
+
+  <div class="bg-scene" aria-hidden="true">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+    <span class="grain"></span>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="header">
+    <div class="container nav glass">
+      <a class="brand" href="index.html" aria-label="DomeDuet ホーム">
+        <img class="mark" src="../assets/img/logo.png" alt="">
+        <span>DomeDuet</span>
+        <span class="nav-version">v4.0</span>
+      </a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <nav class="nav-links" id="navLinks">
+        <span class="nav-hover" aria-hidden="true"></span>
+        <a href="index.html#features">機能</a>
+        <a href="guide.html">利用ガイド</a>
+        <a href="download.html">ダウンロード</a>
+        <a class="nav-privacy" href="https://liu7pro.github.io/DomeOS-Team/ja/legal.html#ai" aria-label="ユーザー利用規約とプライバシーポリシー">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.6-8 9.5C7.4 20.6 4 16.5 4 12V7l8-4z"/><path d="m9 12 2 2 4-4"/></svg>
+          プライバシー
+        </a>
+        <a href="#" data-link="github" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="ライト／ダークテーマの切り替え">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="download.html">ダウンロード</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="crumbs"><a href="index.html">ホーム</a><span>/</span><span>ダウンロード</span></div>
+        <h1>DomeDuet をダウンロード</h1>
+        <p><span data-version>v4.0</span> “<span data-codename>DateofBirth</span>」、リリース日： <span data-release-date>2026-11-21</span>。Windows 10 1809 以降に対応しています。</p>
+      </div>
+    </section>
+
+    <div class="container" style="padding-bottom:96px">
+      <div class="dl-grid">
+        <div class="dl-card glass reveal">
+          <div class="top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20h8"/><path d="M12 17v3"/></svg>
+            <h3>Windows x64</h3>
+          </div>
+          <p class="sub">Intel / AMD デバイス向け、Windows 10 1809 以降</p>
+          <a class="btn btn-primary" href="#" data-link="download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            ダウンロード <span data-version>v4.0</span> インストーラー
+          </a>
+          <div class="info">
+            <span>DomeOS-AI-Setup.exe</span>
+            <span><span data-file-size>約 526 MB</span> · GitHub Releases</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:20px">
+        <span>から <a href="#" data-link="releases" target="_blank" rel="noopener">GitHub Releases</a> そのままダウンロードできます。ダウンロードが遅い場合は、GitHub のミラーやプロキシを利用できます。</span>
+      </div>
+
+      <article class="docs-card" id="requirements" style="margin-top:28px">
+        <h2>システム要件</h2>
+        <table class="stack-table">
+          <thead><tr><th>プロジェクト</th><th>要件</th></tr></thead>
+          <tbody>
+            <tr><td>オペレーティングシステム</td><td>Windows 10 1809（17763）以降 / Windows 11</td></tr>
+            <tr><td>アーキテクチャ</td><td>x64</td></tr>
+            <tr><td>ディスク容量</td><td>インストーラーは約 526 MB で、別途アプリとデータ用の領域が必要です</td></tr>
+            <tr><td>ランタイムライブラリ</td><td>Windows App Runtime 1.7+（インストーラーに同梱されていない場合）</td></tr>
+            <tr><td>ネットワーク</td><td>クラウドモデルを使用する場合は、対応するエンドポイントへのアクセスが必要です</td></tr>
+          </tbody>
+        </table>
+
+        <h3>インストール手順</h3>
+        <ol>
+          <li>ダウンロード <code>DomeOS-AI-Setup.exe</code>；</li>
+          <li>ダブルクリックで実行し、画面の指示に従ってインストールを完了します；</li>
+          <li>初回起動後にモデルサービスを設定します。詳細は次をご覧ください： <a href="guide.html#models">モデルサービス</a>；</li>
+          <li>問題が発生した場合は、次をご覧ください： <a href="guide.html#faq">よくある質問</a>。</li>
+        </ol>
+
+        <h3>アップグレードとアンインストール</h3>
+        <p>新バージョンはそのまま上書きインストールでき、会話と設定は引き継がれます。アンインストールは Windows の「設定 → アプリ」から行い、必要に応じて <code>%LOCALAPPDATA%\DomeOS</code>。</p>
+      </article>
+
+      <article class="docs-card" style="margin-top:16px">
+        <h2>今回の更新 · <span data-version>v4.0</span></h2>
+        <ul data-release-notes>
+          <li>ホームページの内容を更新；</li>
+          <li>パフォーマンスを最適化；</li>
+          <li>Hugging Face と連携すると、DomeDuet からダウンロードした AI モデルを手軽に呼び出せます；</li>
+          <li>BreezeBlue 音声に対応；</li>
+          <li>切り替えアニメーションを追加；</li>
+          <li>初回利用者向けのガイドを改善；</li>
+          <li>既知の不具合をいくつか修正しました。</li>
+        </ul>
+        <p>完全な変更履歴は <a href="#" data-link="releases" target="_blank" rel="noopener">GitHub Releases</a>。</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img class="mark" src="../assets/img/logo.png" alt="">
+          DomeDuet
+        </a>
+        <p>AI Agent の Windows ネイティブクライアント。WinUI 3 と Windows App SDK に基づいて構築されています。</p>
+      </div>
+      <div class="footer-col">
+        <h4>製品</h4>
+        <a href="download.html">ダウンロード</a>
+        <a href="guide.html">利用ガイド</a>
+        <a href="index.html#features">機能特性</a>
+      </div>
+      <div class="footer-col">
+        <h4>リソース</h4>
+        <a href="#" data-link="github" target="_blank" rel="noopener">GitHub リポジトリ</a>
+        <a href="#" data-link="releases" target="_blank" rel="noopener">バージョンの公開</a>
+        <a href="#" data-link="issues" target="_blank" rel="noopener">問題のフィードバック</a>
+      </div>
+      <div class="footer-col">
+        <h4>について</h4>
+        <a href="https://liu7pro.github.io/DomeOS-Team/ja/about.html">チームについて</a>
+        <a href="legal.html">ユーザー利用規約とプライバシー</a>
+        <a href="download.html#requirements">システム要件</a>
+      </div>
+      <div class="footer-col">
+        <h4>相互リンク</h4>
+        <a href="https://liu7pro.github.io/FireflyOS/ja/" target="_blank" rel="noopener">FireflyOS 公式サイト</a>
+        <a href="https://cangqiong01.github.io/" target="_blank" rel="noopener">DomeOS Technology</a>
+        <a href="https://www.legspcpd.top/" target="_blank" rel="noopener">LegspCpd のブログ</a>
+        <a href="https://blog.szyiye.cn" target="_blank" rel="noopener">szyiye のブログ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <a href="legal.html">プライバシー</a>
+        <a href="legal.html">利用規約</a>
+        <a href="https://liu7pro.github.io/DomeOS-Team/ja/about.html">商標</a>
+        <a href="https://liu7pro.github.io/DomeOS-Team/ja/">© <span data-year>2026</span> DomeOS Team</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/js/config.js?v=7"></script>
+  <script src="../assets/js/main.js?v=8"></script>
+  <script src="../assets/js/glass.js"></script>
+<script src="../assets/kit/kit.js" data-site-root="/DomeDuet/" defer></script>
+</body>
+</html>

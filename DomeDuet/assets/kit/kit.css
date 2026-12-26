@@ -629,6 +629,8 @@ html.text-motion-ready main .text-heading-motion .motion-char {
   }
 
   .site-header .nav-hover { display: none !important; }
+  /* When .nav-links leaves the flex flow, keep the theme/menu controls pinned to the right edge. */
+  .site-header .nav-actions { margin-left: auto !important; }
   .site-header .nav-actions .btn-sm,
   .site-header .nav.glass .nav-actions .pill-nav { display: none !important; }
   .site-header .menu-toggle { display: inline-flex !important; }
@@ -646,9 +648,11 @@ html.text-motion-ready main .text-heading-motion .motion-char {
     overflow-y: auto !important;
   }
 
+  .site-header .nav-actions { margin-left: auto !important; }
+
   .kit-lang-menu {
-    left: auto;
-    right: 0;
+    left: 0;
+    right: auto;
   }
 }
 
